@@ -32,6 +32,8 @@ const recipeLink = (slug: string) => `/recipes/${slug}`
           <NuxtImg
             :src="r.thumbnail"
             :alt="r.title"
+            format="webp"
+            sizes="90vw lg:33vw xl:400px"
             loading="lazy"
             decoding="async"
           />

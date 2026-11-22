@@ -19,11 +19,6 @@
   --color-warning: #d97706;
   --color-error: #dc2626;
 
-  /* HeroSection的色彩 */
-  --color-hero: #ec7717;
-  --color-hero-title: #000;
-  --color-hero-text: #faf6ef;
-
   /* Recipes / Food theme */
   --color-recipe-title: #27140a;
   /* 深焦糖棕（标题） */
@@ -46,6 +41,8 @@
   --fdg-color-soft-gray: #f4f5f3;
   --fdg-color-border: #d4dddf;
   --fdg-color-cream: #faf8f4;
+  --fdg-color-maroon: #4a1018;
+  --fdg-color-paper: #efece5;
 
   --fdg-font-family: "Inter Variable", Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", Arial, sans-serif;
   --fdg-radius-pill: 999px;

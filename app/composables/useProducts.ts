@@ -29,16 +29,12 @@ export function useProductsList() {
   })
 
   // 简单排序状态
-  const sortBy = ref<'default'|'nameAsc'|'priceAsc'|'priceDesc'>('default')
+  const sortBy = ref<'default'|'nameAsc'>('default')
   const sorted = computed(() => {
     const arr = [...list.value]
     switch (sortBy.value) {
       case 'nameAsc':
         return arr.sort((a, b) => a.name.localeCompare(b.name))
-      case 'priceAsc':
-        return arr.sort((a, b) => (a.price ?? Infinity) - (b.price ?? Infinity))
-      case 'priceDesc':
-        return arr.sort((a, b) => (b.price ?? -Infinity) - (a.price ?? -Infinity))
       default:
         return arr
     }

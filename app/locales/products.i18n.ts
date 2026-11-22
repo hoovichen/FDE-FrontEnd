@@ -1,4 +1,19 @@
-import type { LangCode } from '~/lib/products.data'
+import type { LangCode, ProductStorage } from '~/lib/products.data'
+
+export const PRODUCT_STORAGE_TEXT: Record<LangCode, Record<ProductStorage, string>> = {
+  en: {
+    chilled: 'Store chilled. For best freshness and quality, consume within 3 months after opening.',
+    'room-temperature': 'Store at room temperature, away from direct sunlight.'
+  },
+  zh: {
+    chilled: '请冷藏保存。为保持最佳新鲜度和品质，请在开封后 3 个月内食用。',
+    'room-temperature': '请在室温下保存，避免阳光直射。'
+  },
+  bm: {
+    chilled: 'Simpan dalam peti sejuk. Untuk kesegaran dan kualiti terbaik, habiskan dalam tempoh 3 bulan selepas dibuka.',
+    'room-temperature': 'Simpan pada suhu bilik dan elakkan cahaya matahari langsung.'
+  }
+}
 
 export interface ProductI18n {
   name: string

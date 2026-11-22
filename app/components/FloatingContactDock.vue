@@ -13,7 +13,7 @@ const isOpen = ref(false)
 const isBackToTopVisible = ref(false)
 const message = ref('')
 
-const defaultMessage = computed(() => ui.value.placeholder)
+const defaultMessage = computed(() => ui.value.messageHint)
 const waHref = computed(() => {
   const text = encodeURIComponent((message.value || defaultMessage.value).trim())
   return `https://wa.me/${CONTACT_SEO_BASE.waNumber}?text=${text}`
@@ -83,7 +83,7 @@ onBeforeUnmount(() => {
 
         <label class="fdg-chat__field">
           <span>{{ ui.messageLabel }}</span>
-          <textarea v-model="message" rows="3" :placeholder="ui.placeholder" />
+          <textarea v-model="message" rows="3" :placeholder="ui.messageHint" />
         </label>
 
         <a class="fdg-chat__send" :href="waHref" target="_blank" rel="noopener">

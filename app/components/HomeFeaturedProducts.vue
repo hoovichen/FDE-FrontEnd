@@ -27,6 +27,9 @@ const { featured: products } = useFeaturedProducts()
             class="home-product-tile__image"
             :src="product.image"
             :alt="product.name"
+            width="1080"
+            height="1350"
+            sizes="80vw sm:25vw"
             loading="lazy"
             decoding="async"
           />

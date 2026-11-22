@@ -51,7 +51,7 @@ useHead(() => ({
                     <!-- 1) 永远显示封面 -->
                     <button v-if="!isPlaying" class="recipe-video__cover" type="button" @click="onPlay"
                         :aria-label="hasVideo ? `Play: ${recipe.title}` : 'Video coming soon'">
-                        <NuxtImg :src="recipe.thumbnail" :alt="recipe.title" loading="lazy" decoding="async" />
+                        <NuxtImg :src="recipe.thumbnail" :alt="recipe.title" format="webp" sizes="90vw lg:540px" loading="lazy" decoding="async" />
                         <span v-if="hasVideo" class="recipe-video__play">▶</span>
                         <span v-else class="recipe-video__badge">Coming soon</span>
                     </button>

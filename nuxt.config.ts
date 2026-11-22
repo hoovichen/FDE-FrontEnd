@@ -1,11 +1,20 @@
 // nuxt.config.ts
 import { defineNuxtConfig } from 'nuxt/config'
 
+const production = process.env.NODE_ENV === 'production'
+const pure = production ? ['console.log', 'console.debug'] : []
+
 export default defineNuxtConfig({
   compatibilityDate: '2025-10-07',
-  devtools: { enabled: true },
+  devtools: { enabled: process.env.NODE_ENV !== 'production' },
+  sourcemap: { client: false, server: false },
+  vue: { compilerOptions: { comments: !production } },
+  vite: { esbuild: { pure } },
   typescript: { typeCheck: true, strict: true },
   nitro: {
+    sourceMap: false,
+    minify: production,
+    esbuild: { options: { pure } },
     serverAssets: [
       {
         baseName: 'blog',
@@ -59,7 +68,6 @@ export default defineNuxtConfig({
     '~/assets/styles/components/header.css',
     '~/assets/styles/components/footer.css',
     '~/assets/styles/components/recipes.css',
-    '~/assets/styles/components/products-section.css',
     '~/assets/styles/components/blog.css',
     '~/assets/styles/components/back-to-top.css'
   ],

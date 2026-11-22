@@ -48,7 +48,7 @@ const storyRoute = computed(() => `/blog/${lang.value}/the-road-before-firedrago
         </div>
       </div>
       <div class="about-hero__media">
-        <NuxtImg :src="base.heroImage" alt="Fire Dragon products and local food story" />
+        <NuxtImg :src="base.heroImage" alt="Fire Dragon products and local food story" format="webp" sizes="100vw md:60vw xl:1080px" />
       </div>
     </header>
 

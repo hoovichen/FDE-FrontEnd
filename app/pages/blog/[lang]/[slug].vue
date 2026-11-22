@@ -114,7 +114,7 @@ useHead(() => ({
         <h1 class="blog-title">{{ frontmatter.title }}</h1>
         <p v-if="frontmatter.summary" class="blog-summary">{{ frontmatter.summary }}</p>
 
-        <NuxtImg v-if="frontmatter.cover" class="blog-cover" :src="frontmatter.cover" :alt="frontmatter.title"
+        <NuxtImg v-if="frontmatter.cover" class="blog-cover" :src="frontmatter.cover" :alt="frontmatter.title" format="webp" sizes="90vw lg:1000px"
           loading="lazy" decoding="async" />
       </header>
 

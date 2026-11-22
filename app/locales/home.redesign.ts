@@ -5,6 +5,8 @@ export const HOME_REDESIGN_TEXT: Record<LangCode, {
   nav: {
     home: string
     catalog: string
+    stockists: string
+    mobileTitle: string
     contact: string
     language: string
     openMenu: string
@@ -12,6 +14,9 @@ export const HOME_REDESIGN_TEXT: Record<LangCode, {
   hero: {
     heading: string
     body: string
+    alt: string
+    stockists: string
+    wholesale: string
   }
   featured: {
     title: string
@@ -53,13 +58,18 @@ export const HOME_REDESIGN_TEXT: Record<LangCode, {
     nav: {
       home: 'Home',
       catalog: 'Catalog',
+      stockists: 'Where to buy',
+      mobileTitle: 'Mobile navigation',
       contact: 'Contact',
       language: 'Language',
       openMenu: 'Open menu',
     },
     hero: {
       heading: 'A local brand with a passion for real taste',
-      body: 'Bringing Hometown Flavours to Every Malaysian Table. Our signature sauces are here to elevate your meals!',
+      body: 'Bringing hometown flavours to every Malaysian table, from Pantai Remis.',
+      alt: 'Fire Dragon Pantai Remis chili sauces and crispy chili range',
+      stockists: 'Where to buy',
+      wholesale: 'Wholesale enquiry',
     },
     featured: {
       title: 'Featured Product',
@@ -83,7 +93,7 @@ export const HOME_REDESIGN_TEXT: Record<LangCode, {
     support: {
       eyebrow: 'Before you choose',
       heading: 'Need the story, details, or a quick answer?',
-      text: 'Keep the main navigation simple, but leave a quieter path for people who want to know more before buying.',
+      text: 'Get to know Fire Dragon, read customer reviews, or find answers before you buy.',
       about: 'Our story',
       reviews: 'Customer notes',
       faq: 'FAQ',
@@ -101,13 +111,18 @@ export const HOME_REDESIGN_TEXT: Record<LangCode, {
     nav: {
       home: '首页',
       catalog: '产品',
+      stockists: '哪里买',
+      mobileTitle: '移动端菜单',
       contact: '联系',
       language: '语言',
       openMenu: '打开菜单',
     },
     hero: {
       heading: '一个坚持真实风味的本地品牌',
-      body: '把家乡风味带上每一张马来西亚餐桌。我们的招牌酱料，为日常餐点增添层次。',
+      body: '把家乡风味带上每一张马来西亚餐桌。',
+      alt: '火龙企业 Pantai Remis 甘文阁辣椒酱与香脆辣椒系列',
+      stockists: '哪里买',
+      wholesale: '批发询价',
     },
     featured: {
       title: '精选产品',
@@ -131,7 +146,7 @@ export const HOME_REDESIGN_TEXT: Record<LangCode, {
     support: {
       eyebrow: '购买前了解',
       heading: '想了解故事、产品细节，或快速找到答案？',
-      text: '主导航保持简洁，但为想深入了解品牌与购买问题的用户保留安静入口。',
+      text: '了解火龙的品牌故事、看看顾客评价，或查找购买前的常见问题。',
       about: '品牌故事',
       reviews: '顾客反馈',
       faq: '常见问题',
@@ -149,13 +164,18 @@ export const HOME_REDESIGN_TEXT: Record<LangCode, {
     nav: {
       home: 'Home',
       catalog: 'Katalog',
+      stockists: 'Tempat membeli',
+      mobileTitle: 'Navigasi mudah alih',
       contact: 'Hubungi',
       language: 'Bahasa',
       openMenu: 'Buka menu',
     },
     hero: {
       heading: 'Jenama tempatan dengan minat terhadap rasa sebenar',
-      body: 'Membawa rasa kampung ke setiap meja Malaysia. Sos istimewa kami sedia menaikkan selera hidangan harian anda!',
+      body: 'Membawa cita rasa Pantai Remis ke setiap meja di Malaysia.',
+      alt: 'Sos cili Pantai Remis dan rangkaian cili rangup Fire Dragon',
+      stockists: 'Di mana nak beli',
+      wholesale: 'Pertanyaan borong',
     },
     featured: {
       title: 'Produk Pilihan',
@@ -179,7 +199,7 @@ export const HOME_REDESIGN_TEXT: Record<LangCode, {
     support: {
       eyebrow: 'Sebelum memilih',
       heading: 'Perlu cerita, maklumat, atau jawapan ringkas?',
-      text: 'Navigasi utama kekal ringkas, dengan laluan yang lebih tenang untuk pelanggan yang mahu tahu lebih lanjut.',
+      text: 'Kenali Fire Dragon, baca ulasan pelanggan atau semak soalan lazim sebelum membeli.',
       about: 'Kisah kami',
       reviews: 'Nota pelanggan',
       faq: 'FAQ',

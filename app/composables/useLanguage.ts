@@ -53,6 +53,10 @@ export function useLanguage() {
     const root = segments[0] || ''
     const multiRoots = new Set(['blog', 'faq'])
 
+    if (segments.length === 1 && ['zh', 'en', 'bm'].includes(root)) {
+      await router.push('/' + next)
+      return
+    }
     if (!multiRoots.has(root)) return
 
     // 如果当前是 /blog 或 /faq（没有 lang 段），补上

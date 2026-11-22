@@ -1,9 +1,11 @@
+import type { LangCode } from '~/lib/products.data'
+
 export type ReviewSource = 'Shopee' | 'Lazada'
 
 export interface MarketplaceReview {
   id: string
   productKey: string
-  reviewer: string
+  language: LangCode | 'id'
   source: ReviewSource
   date: string
   rating: 5
@@ -15,7 +17,7 @@ export const MARKETPLACE_REVIEWS: MarketplaceReview[] = [
   {
     id: 'crispy-prawn-2026-07-07-delivery',
     productKey: 'cripy-prawn',
-    reviewer: '*******',
+    language: 'en',
     source: 'Shopee',
     date: '2026-07-07',
     rating: 5,
@@ -25,7 +27,7 @@ export const MARKETPLACE_REVIEWS: MarketplaceReview[] = [
   {
     id: 'crispy-prawn-2026-07-07-repeat',
     productKey: 'cripy-prawn',
-    reviewer: '*******',
+    language: 'en',
     source: 'Shopee',
     date: '2026-07-07',
     rating: 5,
@@ -35,7 +37,7 @@ export const MARKETPLACE_REVIEWS: MarketplaceReview[] = [
   {
     id: 'crispy-prawn-2026-07-04-packaging',
     productKey: 'cripy-prawn',
-    reviewer: '*******',
+    language: 'en',
     source: 'Shopee',
     date: '2026-07-04',
     rating: 5,
@@ -45,7 +47,7 @@ export const MARKETPLACE_REVIEWS: MarketplaceReview[] = [
   {
     id: 'crispy-prawn-2026-07-03-service',
     productKey: 'cripy-prawn',
-    reviewer: '*******',
+    language: 'id',
     source: 'Shopee',
     date: '2026-07-03',
     rating: 5,
@@ -55,7 +57,7 @@ export const MARKETPLACE_REVIEWS: MarketplaceReview[] = [
   {
     id: 'crispy-anchovy-2026-07-02-secure',
     productKey: 'cripy-anchovy',
-    reviewer: '*******',
+    language: 'en',
     source: 'Shopee',
     date: '2026-07-02',
     rating: 5,
@@ -65,7 +67,7 @@ export const MARKETPLACE_REVIEWS: MarketplaceReview[] = [
   {
     id: 'crispy-anchovy-2026-07-11-aroma',
     productKey: 'cripy-anchovy',
-    reviewer: '*******',
+    language: 'en',
     source: 'Shopee',
     date: '2026-07-11',
     rating: 5,
@@ -75,7 +77,7 @@ export const MARKETPLACE_REVIEWS: MarketplaceReview[] = [
   {
     id: 'sambal-shrimp-2026-07-07-yummy',
     productKey: 'sambal-shrimp',
-    reviewer: '*******',
+    language: 'en',
     source: 'Shopee',
     date: '2026-07-07',
     rating: 5,
@@ -90,15 +92,22 @@ export const FEATURED_REVIEW_IDS = [
   'sambal-shrimp-2026-07-07-yummy'
 ]
 
-export function getReviewsForProduct(productKey: string, limit?: number) {
-  const reviews = MARKETPLACE_REVIEWS.filter(review => review.productKey === productKey)
-  return typeof limit === 'number' ? reviews.slice(0, limit) : reviews
+function reviewsInLanguage(reviews: MarketplaceReview[], locale: LangCode) {
+  const matching = reviews.filter(review => review.language === locale)
+  return matching.length ? matching : reviews
 }
 
-export function getFeaturedMarketplaceReviews() {
-  return FEATURED_REVIEW_IDS
-    .map(id => MARKETPLACE_REVIEWS.find(review => review.id === id))
-    .filter(Boolean) as MarketplaceReview[]
+export function getReviewsForProduct(productKey: string, locale: LangCode) {
+  const reviews = MARKETPLACE_REVIEWS.filter(review => review.productKey === productKey)
+  return reviewsInLanguage(reviews, locale)
+}
+
+export function getFeaturedMarketplaceReviews(locale: LangCode) {
+  const reviews = FEATURED_REVIEW_IDS.flatMap(id => {
+    const review = MARKETPLACE_REVIEWS.find(review => review.id === id)
+    return review ? [review] : []
+  })
+  return reviewsInLanguage(reviews, locale)
 }
 
 export const REVIEWED_PRODUCT_KEYS = Array.from(new Set(MARKETPLACE_REVIEWS.map(review => review.productKey)))

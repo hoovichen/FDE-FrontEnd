@@ -7,14 +7,12 @@ export interface ProductsUiText {
   sort: {
     default: string
     nameAsc: string
-    priceAsc: string
-    priceDesc: string
   }
   viewDetail?: string
   cta?: {
-    shopNow: string
     onShopee: string
-    onLazada?: string
+    onLazada: string
+    wholesale: string
     backToList: string
     soldViaPartners: string   // 给 B2B 的措辞
   }
@@ -29,14 +27,12 @@ export const PRODUCTS_UI_TEXT: Record<LangCode, ProductsUiText> = {
     sort: {
       default: 'Default',
       nameAsc: 'Name A → Z',
-      priceAsc: 'Price: Low to High',
-      priceDesc: 'Price: High to Low'
     },
     viewDetail: 'View Details',
     cta: {
-      shopNow: 'Shop now',
-      onShopee: 'Shop on Shopee',
-      onLazada: 'Shop on Lazada',
+      onShopee: 'Buy on Shopee',
+      onLazada: 'Buy on Lazada',
+      wholesale: 'Wholesale enquiries',
       backToList: 'Back to products',
       soldViaPartners: 'Available via official retail partners'
     },
@@ -49,14 +45,12 @@ export const PRODUCTS_UI_TEXT: Record<LangCode, ProductsUiText> = {
     sort: {
       default: '默认',
       nameAsc: '名称 A → Z',
-      priceAsc: '价格从低到高',
-      priceDesc: '价格从高到低'
     },
     viewDetail: '查看详情',
     cta: {
-      shopNow: '立即购买',
-      onShopee: '前往 Shopee 购买',
-      onLazada: '前往 Lazada 购买',
+      onShopee: '在 Shopee 购买',
+      onLazada: '在 Lazada 购买',
+      wholesale: '批发询价',
       backToList: '返回产品列表',
       soldViaPartners: '由官方零售合作伙伴提供'
     },
@@ -69,14 +63,12 @@ export const PRODUCTS_UI_TEXT: Record<LangCode, ProductsUiText> = {
     sort: {
       default: 'Lalai',
       nameAsc: 'Nama A → Z',
-      priceAsc: 'Harga: Rendah ke Tinggi',
-      priceDesc: 'Harga: Tinggi ke Rendah'
     },
     viewDetail: 'Lihat Butiran',
     cta: {
-      shopNow: 'Beli sekarang',
       onShopee: 'Beli di Shopee',
       onLazada: 'Beli di Lazada',
+      wholesale: 'Pertanyaan borong',
       backToList: 'Kembali ke produk',
       soldViaPartners: 'Dijual melalui rakan runcit rasmi',
     },

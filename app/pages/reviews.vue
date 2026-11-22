@@ -13,12 +13,12 @@ const ui = computed(() => REVIEWS_UI[l.value])
 
 const productFor = (productKey: string) => PRODUCTS_BASE.find(product => product.key === productKey)
 const productName = (productKey: string) => PRODUCTS_I18N[l.value]?.[productKey]?.name || PRODUCTS_I18N.en[productKey]?.name || productKey
-const featuredReviews = computed(() => getFeaturedMarketplaceReviews())
+const featuredReviews = computed(() => getFeaturedMarketplaceReviews(l.value))
 const productGroups = computed(() => REVIEWED_PRODUCT_KEYS.map(productKey => ({
   productKey,
   product: productFor(productKey),
   productName: productName(productKey),
-  reviews: getReviewsForProduct(productKey)
+  reviews: getReviewsForProduct(productKey, l.value)
 })))
 
 useHead(() => ({
@@ -74,9 +74,9 @@ useSeoMeta({
       <div class="reviews-featured__grid">
         <article v-for="review in featuredReviews" :key="review.id" class="review-note review-note--featured">
           <p class="review-note__source">{{ review.source }} · {{ productName(review.productKey) }}</p>
-          <blockquote>{{ review.quote }}</blockquote>
+          <blockquote :lang="review.language === 'bm' ? 'ms' : review.language">{{ review.quote }}</blockquote>
           <div class="review-note__footer">
-            <span>{{ review.reviewer }}</span>
+            <span v-if="review.language !== l">{{ ui.original }}</span>
             <span>{{ review.date }}</span>
           </div>
         </article>
@@ -111,9 +111,9 @@ useSeoMeta({
 
           <div class="reviews-product__notes">
             <article v-for="review in group.reviews" :key="review.id" class="review-note">
-              <p class="review-note__source">{{ ui.sourcePrefix }}: {{ review.source }} · {{ review.date }}</p>
-              <blockquote>{{ review.quote }}</blockquote>
-              <div class="review-note__tags">
+              <p class="review-note__source">{{ ui.sourcePrefix }}: {{ review.source }} · {{ review.date }}<template v-if="review.language !== l"> · {{ ui.original }}</template></p>
+              <blockquote :lang="review.language === 'bm' ? 'ms' : review.language">{{ review.quote }}</blockquote>
+              <div v-if="l === 'en'" class="review-note__tags">
                 <span v-for="tag in review.tags" :key="tag">{{ tag }}</span>
               </div>
             </article>

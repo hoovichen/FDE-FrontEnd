@@ -3,7 +3,7 @@ import type { RecipeBase } from './recipes.types'
 export const RECIPES_BASE: RecipeBase[] = [
   {
     slug: 'okra-with-sambal',
-    thumbnail: '/images/recipes/OkraWithSambal.jpg',
+    thumbnail: '/images/recipes/OkraWithSambal.webp',
     youtubeId: 'wry_5HKJrRM',
     tags: ['sambal'],
     featuredHome: true,
@@ -11,14 +11,14 @@ export const RECIPES_BASE: RecipeBase[] = [
   },
   {
     slug: 'roast-pork-belly',
-    thumbnail: '/images/recipes/RoastPorkBelly.jpg',
+    thumbnail: '/images/recipes/RoastPorkBelly.webp',
     tags: ['Sauce Chilli'],
     featuredHome: true,
     featuredOrder: 2
   },
   {
     slug: 'mee-goreng',
-    thumbnail: '/images/recipes/MeeGoreng.jpg',
+    thumbnail: '/images/recipes/MeeGoreng.webp',
     tags: ['Sauce Chilli'],
     youtubeId: 'UvSyw5tkMRk',
     featuredHome: true,

@@ -53,8 +53,6 @@ useHead(() => ({
         <select v-model="sortBy" class="page-products__select">
           <option value="default">{{ ui.sort.default }}</option>
           <option value="nameAsc">{{ ui.sort.nameAsc }}</option>
-          <option value="priceAsc">{{ ui.sort.priceAsc }}</option>
-          <option value="priceDesc">{{ ui.sort.priceDesc }}</option>
         </select>
       </label>
     </div>
@@ -64,13 +62,12 @@ useHead(() => ({
         <NuxtLink v-for="p in products" :key="p.key" :to="`/products/${p.key}`" class="product-card">
           <div class="card__image-wrapper">
             <div class="card__image-clip">
-              <NuxtImg :src="p.image" :alt="p.name" class="card__main-NuxtImg" loading="lazy" decoding="async" />
+              <NuxtImg :src="p.image" :alt="p.name" class="card__main-NuxtImg" width="1080" height="1350" sizes="78vw md:33vw xl:25vw" loading="lazy" decoding="async" />
             </div>
           </div>
           <div class="card__body">
             <h3 class="card__title">{{ p.name }}</h3>
             <p v-if="p.summary" class="card__summary">{{ p.summary }}</p>
-            <p v-if="p.price" class="card__price">RM {{ p.price.toFixed(2) }}</p>
           </div>
         </NuxtLink>
       </div>

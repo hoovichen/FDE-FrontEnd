@@ -12,6 +12,7 @@ const labels = computed(() => HOME_REDESIGN_TEXT[l.value].nav)
 const navItems = computed(() => [
   { key: 'home', to: '/', label: labels.value.home },
   { key: 'catalog', to: '/products', label: labels.value.catalog },
+  { key: 'stockists', to: '/stockists', label: labels.value.stockists },
   { key: 'contact', to: '/contact', label: labels.value.contact },
 ])
 
@@ -114,9 +115,9 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onEsc))
     <!-- 面板本体（从顶部下滑） -->
     <div class="sheet__panel">
       <div class="sheet__inner">
-        <h2 id="mobile-nav-title" class="visually-hidden">移动主导航</h2>
+        <h2 id="mobile-nav-title" class="visually-hidden">{{ labels.mobileTitle }}</h2>
 
-        <nav class="sheet__nav" aria-label="移动主导航">
+        <nav class="sheet__nav" :aria-label="labels.mobileTitle">
           <NuxtLink
             v-for="it in mobileItems"
             :key="it.key"

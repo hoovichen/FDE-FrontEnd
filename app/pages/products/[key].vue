@@ -4,16 +4,16 @@ import { useProductDetail } from '~/composables/useProducts'
 import { SEO_BASE } from '~/lib/seo.base'
 import { useLanguage } from '~/composables/useLanguage'
 import type { LangCode } from '~/lib/products.data'
+import { PRODUCT_STORAGE_TEXT } from '~/locales/products.i18n'
+import { wholesaleWhatsAppUrl } from '~/lib/wholesale.whatsapp'
 import { PRODUCTS_UI_TEXT } from '~/locales/products.ui'
 import { getReviewsForProduct } from '~/lib/reviews.data'
 import { REVIEWS_UI } from '~/locales/reviews'
 
 const route = useRoute()
 const router = useRouter()
-const config = useRuntimeConfig()
 const key = route.params.key as string
 const { detail } = useProductDetail(key)
-const siteUrl = computed(() => String(config.public.siteUrl || 'https://www.firedragonmy.com').replace(/\/$/, ''))
 
 if (!detail.value) router.replace('/products')
 
@@ -33,7 +33,7 @@ useSeoMeta({
   twitterCard: 'summary_large_image',
   twitterSite: SEO_BASE.twitter,
 })
-// JSON-LD（offers.url 指向你在 lib 里配置的外部购买地址；canonical 仍由 Nuxt 负责）
+// Product JSON-LD
 const productJsonLd = computed(() => {
   const d = detail.value
   if (!d) return null
@@ -44,16 +44,6 @@ const productJsonLd = computed(() => {
     image: [d.image, ...(d.gallery || [])],
     brand: { '@type': 'Brand', name: SEO_BASE.brand },
     description: d.description || d.summary || '',
-    ...(d.price ? {
-      offers: {
-        '@type': 'Offer',
-        priceCurrency: 'MYR',
-        price: d.price.toFixed(2),
-        availability: 'http://schema.org/InStock',
-        url: d.url || `${siteUrl.value}/products/${key}`,
-        seller: { '@type': 'Organization', name: SEO_BASE.brand }
-      }
-    } : {})
   }
 })
 useHead(() => productJsonLd.value ? ({
@@ -69,8 +59,6 @@ onBeforeUnmount(() => { document.documentElement.style.overflow = '' })
 const close = () => router.push('/products')
 
 // 为 B2B 友好：不暴露店铺名，只显示“官方零售合作伙伴”
-const outboundLabel = computed(() => ui.value.cta?.onShopee || ui.value.cta?.shopNow || 'Shop')
-const outboundLabel2 = computed(() => ui.value.cta?.onLazada || ui.value.cta?.shopNow || 'Shop')
 const showPartnerNote = computed(() => true) // 如需开关可用环境变量控制
 const labels = computed(() => {
   if (l.value === 'zh') {
@@ -78,7 +66,6 @@ const labels = computed(() => {
       highlights: '产品特色',
       serving: '食用建议',
       specs: '产品信息',
-      price: '价格',
       weight: '净重',
       storage: '储存方式',
       shelfLife: '保质期',
@@ -96,7 +83,6 @@ const labels = computed(() => {
       highlights: 'Sorotan Produk',
       serving: 'Cadangan Hidangan',
       specs: 'Maklumat Produk',
-      price: 'Harga',
       weight: 'Berat Bersih',
       storage: 'Penyimpanan',
       shelfLife: 'Jangka Hayat',
@@ -113,7 +99,6 @@ const labels = computed(() => {
     highlights: 'Product Highlights',
     serving: 'Serving Suggestions',
     specs: 'Product Information',
-    price: 'Price',
     weight: 'Net Weight',
     storage: 'Storage',
     shelfLife: 'Shelf Life',
@@ -127,14 +112,17 @@ const labels = computed(() => {
   }
 })
 const primaryHighlights = computed(() => detail.value?.highlights?.slice(0, 2) ?? [])
+const storageText = computed(() => {
+  const storage = detail.value?.specs?.storage
+  return storage ? PRODUCT_STORAGE_TEXT[l.value][storage] : undefined
+})
 const primarySpecs = computed(() => {
   const d = detail.value
   if (!d) return []
   return [
-    d.price ? { label: labels.value.price, value: `RM ${d.price.toFixed(2)} MYR` } : null,
     d.specs?.weight ? { label: labels.value.weight, value: d.specs.weight } : null,
     d.specs?.shelfLife ? { label: labels.value.shelfLife, value: d.specs.shelfLife } : null,
-    d.specs?.storage ? { label: labels.value.storage, value: d.specs.storage } : null
+    storageText.value ? { label: labels.value.storage, value: storageText.value } : null
   ].filter(Boolean) as Array<{ label: string; value: string }>
 })
 const specRows = computed(() => {
@@ -142,7 +130,7 @@ const specRows = computed(() => {
   if (!specs) return []
   return [
     { label: labels.value.weight, value: specs.weight },
-    { label: labels.value.storage, value: specs.storage },
+    { label: labels.value.storage, value: storageText.value },
     { label: labels.value.shelfLife, value: specs.shelfLife },
     { label: labels.value.origin, value: specs.origin },
     { label: labels.value.ingredients, value: specs.ingredients },
@@ -152,7 +140,7 @@ const specRows = computed(() => {
     { label: labels.value.specialtyDiet, value: specs.specialtyDiet }
   ].filter(row => row.value)
 })
-const reviewPreview = computed(() => getReviewsForProduct(key, 1))
+const reviewPreview = computed(() => getReviewsForProduct(key, l.value)[0])
 </script>
 
 <template>
@@ -164,7 +152,7 @@ const reviewPreview = computed(() => getReviewsForProduct(key, 1))
 
       <div v-if="detail" class="pdetail-body">
         <div class="pdetail-image">
-          <NuxtImg :src="detail.image" :alt="detail.name" decoding="async" />
+          <NuxtImg :src="detail.image" :alt="detail.name" width="1080" height="1350" sizes="90vw lg:520px" decoding="async" />
         </div>
 
         <div class="pdetail-info">
@@ -184,10 +172,13 @@ const reviewPreview = computed(() => getReviewsForProduct(key, 1))
 
             <div class="pdetail-actions">
               <a v-if="detail.url" class="btn-primary" :href="detail.url" target="_blank" rel="noopener nofollow">
-                {{ outboundLabel }}
+                {{ ui.cta?.onShopee }}
               </a>
               <a v-if="detail.url2" class="btn-primary-2" :href="detail.url2" target="_blank" rel="noopener nofollow">
-                {{ outboundLabel2 }}
+                {{ ui.cta?.onLazada }}
+              </a>
+              <a class="btn-primary" :href="wholesaleWhatsAppUrl(l, detail.name)" target="_blank" rel="noopener">
+                {{ ui.cta?.wholesale }}
               </a>
             </div>
             <p v-if="showPartnerNote" class="pdetail-note">
@@ -201,9 +192,10 @@ const reviewPreview = computed(() => getReviewsForProduct(key, 1))
               </ul>
             </section>
 
-            <section v-if="reviewPreview.length" class="pdetail-proof" aria-labelledby="pdetail-proof-title">
+            <section v-if="reviewPreview" class="pdetail-proof" aria-labelledby="pdetail-proof-title">
               <h3 id="pdetail-proof-title">{{ reviewUi.detailTitle }}</h3>
-              <p>{{ reviewPreview[0].quote }}</p>
+              <p :lang="reviewPreview.language === 'bm' ? 'ms' : reviewPreview.language">{{ reviewPreview.quote }}</p>
+              <p v-if="reviewPreview.language !== l">{{ reviewUi.original }}</p>
               <NuxtLink to="/reviews">{{ reviewUi.detailLink }}</NuxtLink>
             </section>
           </div>

@@ -8,7 +8,7 @@ import { getFeaturedMarketplaceReviews } from '~/lib/reviews.data'
 const { lang } = useLanguage()
 const l = computed<LangCode>(() => (lang.value as LangCode) || 'en')
 const ui = computed(() => REVIEWS_UI[l.value])
-const reviews = computed(() => getFeaturedMarketplaceReviews())
+const reviews = computed(() => getFeaturedMarketplaceReviews(l.value))
 const productName = (productKey: string) => PRODUCTS_I18N[l.value]?.[productKey]?.name || PRODUCTS_I18N.en[productKey]?.name || productKey
 </script>
 
@@ -26,8 +26,8 @@ const productName = (productKey: string) => PRODUCTS_I18N[l.value]?.[productKey]
         <p class="home-proof-note__meta">
           {{ review.source }} · {{ productName(review.productKey) }}
         </p>
-        <blockquote>{{ review.quote }}</blockquote>
-        <p class="home-proof-note__by">{{ review.reviewer }}</p>
+        <blockquote :lang="review.language === 'bm' ? 'ms' : review.language">{{ review.quote }}</blockquote>
+        <p v-if="review.language !== l" class="home-proof-note__by">{{ ui.original }}</p>
       </article>
     </div>
   </section>

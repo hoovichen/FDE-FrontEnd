@@ -8,7 +8,7 @@ export interface FloatingContactText {
   title: string
   desc: string
   messageLabel: string
-  placeholder: string
+  messageHint: string
   send: string
   quickReplies: string[]
 }
@@ -22,7 +22,7 @@ export const FLOATING_CONTACT_TEXT: Record<LangCode, FloatingContactText> = {
     title: 'Need help choosing?',
     desc: 'Send us a quick message and we will reply on WhatsApp.',
     messageLabel: 'Message',
-    placeholder: 'Hi, I would like to ask about your sauces.',
+    messageHint: 'Hi, I would like to ask about your sauces.',
     send: 'Continue on WhatsApp',
     quickReplies: [
       'Where can I buy Fire Dragon sauces?',
@@ -38,7 +38,7 @@ export const FLOATING_CONTACT_TEXT: Record<LangCode, FloatingContactText> = {
     title: '需要帮忙选择吗？',
     desc: '留下你想问的问题，我们会通过 WhatsApp 回复。',
     messageLabel: '消息',
-    placeholder: '你好，我想咨询火龙辣椒酱。',
+    messageHint: '你好，我想咨询火龙辣椒酱。',
     send: '前往 WhatsApp',
     quickReplies: [
       '请问哪里可以买到火龙产品？',
@@ -54,7 +54,7 @@ export const FLOATING_CONTACT_TEXT: Record<LangCode, FloatingContactText> = {
     title: 'Perlu bantuan memilih?',
     desc: 'Hantar mesej ringkas dan kami akan membalas melalui WhatsApp.',
     messageLabel: 'Mesej',
-    placeholder: 'Hai, saya ingin bertanya tentang sos Fire Dragon.',
+    messageHint: 'Hai, saya ingin bertanya tentang sos Fire Dragon.',
     send: 'Teruskan di WhatsApp',
     quickReplies: [
       'Di mana boleh beli produk Fire Dragon?',
