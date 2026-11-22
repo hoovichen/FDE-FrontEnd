@@ -8,6 +8,10 @@
   padding: clamp(68px, 9vw, 126px) clamp(22px, 5vw, 72px) clamp(34px, 5vw, 60px);
 }
 
+.footer__wholesale {
+  margin-top: 26px;
+}
+
 .footer__cta-title {
   max-width: 760px;
   margin: 0 0 20px;

@@ -33,22 +33,22 @@ export const PRODUCTS_I18N: Record<LangCode, Record<string, ProductI18n>> = {
   en: {
     'green-cap': {
       name: 'Pantai Remis Chilli Garlic Sauce – Medium',
-      summary: 'Medium heat with a balanced flavor and signature aroma.',
-      description: 'Taste an authentic local specialty from Pantai Remis. Crafted from a 15-year family recipe with zero artificial coloring, this freshly made chilli sauce comes in three heat levels. The green lid is balanced with a medium kick for everyday meals.',
+      summary: 'Medium heat with a balanced flavour and signature aroma.',
+      description: 'Taste an authentic local speciality from Pantai Remis. Crafted from a 15-year family recipe with zero artificial colouring, this freshly made chilli sauce comes in three heat levels. The green lid is balanced with a medium kick for everyday meals.',
       highlights: [
         'A true Malaysian classic crafted from a 15-year family recipe',
-        'Authentic local specialty from Pantai Remis, Malaysia',
+        'Authentic local speciality from Pantai Remis, Malaysia',
         'No artificial colouring, freshly made',
-        'Green Lid: balanced flavor with a medium kick'
+        'Green Lid: balanced flavour with a medium kick'
       ]
     },
     'red-cap': {
       name: 'Pantai Remis Chilli Garlic Sauce – Mild',
       summary: 'Garlic infused with mild heat — perfect for everyday meals.',
-      description: 'Taste an authentic local specialty from Pantai Remis. Crafted from a 15-year family recipe with zero artificial coloring, this freshly made chilli sauce delivers a familiar garlic aroma and mild heat.',
+      description: 'Taste an authentic local speciality from Pantai Remis. Crafted from a 15-year family recipe with zero artificial colouring, this freshly made chilli sauce delivers a familiar garlic aroma and mild heat.',
       highlights: [
         'A true Malaysian classic crafted from a 15-year family recipe',
-        'Authentic local specialty from Pantai Remis, Malaysia',
+        'Authentic local speciality from Pantai Remis, Malaysia',
         'No artificial colouring, freshly made',
         'Red Lid: garlic infused with mild heat'
       ]
@@ -56,10 +56,10 @@ export const PRODUCTS_I18N: Record<LangCode, Record<string, ProductI18n>> = {
     'yellow-cap': {
       name: 'Pantai Remis Chilli Garlic Sauce – Hot',
       summary: 'Intense garlic with extra fiery heat.',
-      description: 'Taste an authentic local specialty from Pantai Remis. Crafted from a 15-year family recipe with zero artificial coloring, this freshly made chilli sauce is made for meals that need a stronger garlic punch and extra fiery heat.',
+      description: 'Taste an authentic local speciality from Pantai Remis. Crafted from a 15-year family recipe with zero artificial colouring, this freshly made chilli sauce is made for meals that need a stronger garlic punch and extra fiery heat.',
       highlights: [
         'A true Malaysian classic crafted from a 15-year family recipe',
-        'Authentic local specialty from Pantai Remis, Malaysia',
+        'Authentic local speciality from Pantai Remis, Malaysia',
         'No artificial colouring, freshly made',
         'Yellow Lid: intense garlic with extra fiery heat'
       ]
@@ -67,7 +67,7 @@ export const PRODUCTS_I18N: Record<LangCode, Record<string, ProductI18n>> = {
     'sky-pepper': {
       name: 'Bird’s Eye Chilli Sauce',
       summary: 'Fresh bird’s eye chilli with a fiery kick and layered aroma.',
-      description: 'Ignite your tastebuds with Bird’s Eye Chilli Sauce. Made from freshly picked sky peppers, garlic and spices, this sauce packs a fiery kick with a smooth, multi-layered aroma. Crafted with natural ingredients and no artificial coloring.',
+      description: 'Ignite your tastebuds with Bird’s Eye Chilli Sauce. Made from freshly picked sky peppers, garlic and spices, this sauce packs a fiery kick with a smooth, multi-layered aroma. Crafted with natural ingredients and no artificial colouring.',
       highlights: [
         'Made from freshly picked sky pepper chillies',
         'Slow-cooked with garlic and spices for deep aroma',
@@ -78,7 +78,7 @@ export const PRODUCTS_I18N: Record<LangCode, Record<string, ProductI18n>> = {
     'ginger-garlic': {
       name: 'Ginger Garlic Paste',
       summary: 'A smooth blend of fresh ginger and garlic — warm, aromatic, and mildly spicy.',
-      description: 'Say goodbye to chopping. Ginger Garlic Paste combines fresh ginger and garlic in a balanced ratio, helping you release aromatic sizzle and deep flavor into stir-fries, steamed seafood, chicken rice and hotpot bases.',
+      description: 'Say goodbye to chopping. Ginger Garlic Paste combines fresh ginger and garlic in a balanced ratio, helping you release aromatic sizzle and deep flavour into stir-fries, steamed seafood, chicken rice and hotpot bases.',
       highlights: [
         'Perfect harmony of fresh ginger and garlic',
         'Ready to use with no chopping needed',
@@ -94,9 +94,9 @@ export const PRODUCTS_I18N: Record<LangCode, Record<string, ProductI18n>> = {
     'sambal-shrimp': {
       name: 'Sambal Shrimp Paste',
       summary: 'Authentic sambal with real dried shrimp — moderately spicy and full of umami.',
-      description: 'An absolute Malaysian pantry staple. FDG’s sambal is handcrafted with no artificial coloring. This versatile, non-spicy multi-use paste instantly boosts dishes with rich umami sweetness and a fragrant hint of lemongrass.',
+      description: 'An absolute Malaysian pantry staple. FDG’s sambal is handcrafted with no artificial colouring. This versatile, non-spicy multi-use paste instantly boosts dishes with rich umami sweetness and a fragrant hint of lemongrass.',
       highlights: [
-        'Authentic Malaysian flavor for everyday cooking',
+        'Authentic Malaysian flavour for everyday cooking',
         'Ready to eat and endlessly versatile',
         'Handcrafted with natural ingredients',
         'No animal fat and no artificial colouring'
@@ -125,7 +125,7 @@ export const PRODUCTS_I18N: Record<LangCode, Record<string, ProductI18n>> = {
     },
     'cripy-prawn': {
       name: 'Crispy Prawn Chilli',
-      summary: 'Crispy dried shrimp coated with flavorful sambal — perfect with rice or noodles.',
+      summary: 'Crispy dried shrimp coated with flavourful sambal — perfect with rice or noodles.',
       description: 'Taste a Malaysian classic crafted from a 15-year family recipe. Crispy Prawn Chilli is loaded with over 90% premium dried shrimp, offering an ultra-crispy, less oily punch of pure umami.',
       highlights: [
         'A Malaysian classic made from a 15-year family recipe',

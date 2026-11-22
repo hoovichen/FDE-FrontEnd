@@ -226,7 +226,7 @@ Other regions may receive negotiated shipping rates depending on volume and dist
     q: 'How should the product be stored after opening?',
     a: `We recommend refrigerating the product after opening and using clean, dry utensils when handling.
 
-When tightly sealed at room temperature, the product generally maintains stable flavor within two months. However, refrigeration is advised to preserve optimal freshness and quality.`,
+When tightly sealed at room temperature, the product generally maintains stable flavour within two months. However, refrigeration is advised to preserve optimal freshness and quality.`,
     keywords: ['storage', 'refrigerate', 'after opening'],
     featured: true,
   },
@@ -307,10 +307,10 @@ Crispy Anchovy Chilli – 1`,
   {
     id: 'product.ingredients.msg',
     category: 'product',
-    q: 'Do your products contain MSG or artificial coloring?',
+    q: 'Do your products contain MSG or artificial colouring?',
     a: `Selected products (such as Crispy Prawn Chilli and Crispy Anchovy Chilli) contain MSG.
 
-We do not use artificial coloring. The red color of our sauces comes naturally from chilli peppers.`,
+We do not use artificial colouring. The red colour of our sauces comes naturally from chilli peppers.`,
     keywords: ['MSG', 'artificial coloring'],
   },
 

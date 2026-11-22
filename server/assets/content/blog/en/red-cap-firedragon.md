@@ -80,7 +80,7 @@ heat that appears briefly, then exits quickly.
 During testing, we observed something else.
 
 Different ingredients don’t just change how heat is released —  
-they also significantly affect color and visual texture.
+they also significantly affect colour and visual texture.
 
 Some ingredients create deeper, heavier tones.  
 Some reduce clarity and brightness.
@@ -88,7 +88,7 @@ Some reduce clarity and brightness.
 For a “light-heat” direction,  
 this visual heaviness felt mismatched.
 
-We realized:
+We realised:
 
 If we wanted to design an almost-not-spicy chilli sauce,\
 we could not simply reduce chilli levels,\
@@ -166,7 +166,7 @@ But the most important difference was in taste.
 
 ---
 
-## 3. Flavor Behavior: Heat Appears — But Does Not Stay
+## 3. Flavour Behaviour: Heat Appears — But Does Not Stay
 
 Using our three-layer model:
 
@@ -253,9 +253,9 @@ Our answer is yes.
 ## Who Is Red Cap For?
 
 - Those who don’t usually eat spicy food  
-- Those who want chilli flavor without long heat\
+- Those who want chilli flavour without long heat\
 - Families with mixed spice tolerance  
-- Anyone who wants layered flavor without strong stimulation  
+- Anyone who wants layered flavour without strong stimulation\
 
 Red Cap is not about intensity.
 

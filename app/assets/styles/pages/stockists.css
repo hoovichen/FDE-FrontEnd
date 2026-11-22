@@ -119,7 +119,8 @@
   gap: 10px;
 }
 
-.stockists-clear {
+.stockists-clear,
+.stockists-nearby {
   min-height: 42px;
   border: 1px solid rgba(16, 21, 17, .14);
   border-radius: var(--fdg-radius-pill);
@@ -130,6 +131,21 @@
   font-size: 12px;
   font-weight: 820;
   cursor: pointer;
+}
+
+.stockists-nearby {
+  border-color: var(--fdg-color-olive);
+  color: var(--fdg-color-white);
+  background: var(--fdg-color-olive);
+}
+
+.stockists-nearby:disabled {
+  opacity: .7;
+  cursor: wait;
+}
+
+.stockists-location-status {
+  margin: 0;
 }
 
 .stockists-hint {

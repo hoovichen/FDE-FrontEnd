@@ -34,7 +34,7 @@ const { featured: products } = useFeaturedProducts()
             decoding="async"
           />
         </span>
-        <span class="home-product-tile__name">{{ product.name }}</span>
+        <span class="home-product-tile__name"><ProductDisplayName :name="product.name" /></span>
       </NuxtLink>
     </div>
   </section>

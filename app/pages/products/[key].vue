@@ -105,11 +105,10 @@ const labels = computed(() => {
     allergen: 'Allergen Information',
     packaging: 'Packaging Type',
     packSize: 'Pack Size',
-    specialtyDiet: 'Specialty Diet',
+    specialtyDiet: 'Special Dietary Information',
     story: 'Product Story'
   }
 })
-const primaryHighlights = computed(() => detail.value?.highlights?.slice(0, 2) ?? [])
 const storageText = computed(() => {
   const storage = detail.value?.specs?.storage
   return storage ? PRODUCT_STORAGE_TEXT[l.value][storage] : undefined
@@ -160,7 +159,7 @@ const reviewPreview = computed(() => getReviewsForProduct(key, l.value)[0])
         <div class="pdetail-info">
           <div class="pdetail-copy">
             <p class="pdetail-eyebrow">{{ ui.all }}</p>
-            <h2 class="pdetail-title">{{ detail.name }}</h2>
+            <h2 class="pdetail-title"><ProductDisplayName :name="detail.name" /></h2>
             <p v-if="detail.summary" class="pdetail-summary">
               {{ detail.summary }}
             </p>
@@ -179,20 +178,13 @@ const reviewPreview = computed(() => getReviewsForProduct(key, l.value)[0])
               <a v-if="detail.url2" class="pdetail-market" :href="detail.url2" target="_blank" rel="noopener nofollow">
                 {{ ui.cta?.onLazada }}
               </a>
-              <a class="pdetail-wholesale" aria-describedby="pdetail-wholesale-hint" :href="wholesaleWhatsAppUrl(l, detail.name)" target="_blank" rel="noopener">
+              <a class="pdetail-wholesale" aria-describedby="pdetail-wholesale-hint" :href="wholesaleWhatsAppUrl(l, detail.name)" data-portal-event="click_whatsapp_wholesale" target="_blank" rel="noopener">
                 {{ ui.cta?.wholesale }}
               </a>
             </div>
             <p id="pdetail-wholesale-hint" class="pdetail-note">
               {{ ui.cta?.wholesaleHint }}
             </p>
-
-            <section v-if="primaryHighlights.length" class="pdetail-priority">
-              <h3>{{ labels.highlights }}</h3>
-              <ul>
-                <li v-for="item in primaryHighlights" :key="item">{{ item }}</li>
-              </ul>
-            </section>
 
             <section v-if="reviewPreview" class="pdetail-proof" aria-labelledby="pdetail-proof-title">
               <h3 id="pdetail-proof-title">{{ reviewUi.detailTitle }}</h3>
@@ -208,7 +200,7 @@ const reviewPreview = computed(() => getReviewsForProduct(key, l.value)[0])
               <p>{{ detail.description }}</p>
             </details>
 
-            <details v-if="detail.highlights?.length && detail.highlights.length > 2" class="pdetail-section">
+            <details v-if="detail.highlights?.length" class="pdetail-section">
               <summary>{{ labels.highlights }}</summary>
               <ul>
                 <li v-for="item in detail.highlights" :key="item">{{ item }}</li>

@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { useSeoPage } from '~/composables/useSeoPage'
 import { HOME_TEXT } from '~/locales/seo.home'
-import { Analytics } from '@vercel/analytics/nuxt'
 import { SpeedInsights } from "@vercel/speed-insights/nuxt"
 definePageMeta({
   alias: ['/zh', '/en', '/bm'],
@@ -27,7 +26,6 @@ onMounted(() => {
 </script>
 
 <template>
-  <Analytics />
   <SpeedInsights />
   <HomeRedesign />
 </template>

@@ -15,7 +15,7 @@ const embedUrl = computed(() => {
         <iframe v-if="embedUrl" :src="embedUrl" :title="`${label} · ${stockist.name}`" loading="lazy"
             referrerpolicy="strict-origin-when-cross-origin" />
         <a v-if="embedUrl" :href="buildMapsHref(stockist)" :aria-label="`${label} · ${stockist.name}`"
-            :title="label" target="_blank" rel="noopener" />
+            :title="label" target="_blank" rel="noopener" data-portal-event="stockist_map_open" />
         <span v-else class="stockist-pin-pending">{{ pendingLabel }}</span>
     </div>
 </template>

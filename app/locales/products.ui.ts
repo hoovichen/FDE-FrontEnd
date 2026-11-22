@@ -32,7 +32,7 @@ export const PRODUCTS_UI_TEXT: Record<LangCode, ProductsUiText> = {
     cta: {
       onShopee: 'Buy on Shopee',
       onLazada: 'Buy on Lazada',
-      wholesale: 'Wholesale enquiries',
+      wholesale: 'Wholesale enquiry',
       backToList: 'Back to products',
       wholesaleHint: 'For retailers / bulk orders'
     },

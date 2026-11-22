@@ -8,7 +8,7 @@ const hero = computed(() => HOME_REDESIGN_TEXT[lang.value].hero)
 </script>
 
 <template>
-  <section class="home-hero-editorial" aria-labelledby="home-hero-title" :lang="lang === 'bm' ? 'ms' : lang">
+  <section id="home-hero" class="home-hero-editorial" aria-labelledby="home-hero-title" :lang="lang === 'bm' ? 'ms' : lang">
     <picture class="home-hero-editorial__picture">
       <source media="(max-width: 767px)" type="image/webp" srcset="/images/hero/hero-home-mobile.webp" width="1080" height="1760" />
       <source media="(max-width: 767px)" type="image/jpeg" srcset="/images/hero/hero-home-mobile.jpg" width="1080" height="1760" />
@@ -37,7 +37,7 @@ const hero = computed(() => HOME_REDESIGN_TEXT[lang.value].hero)
         <NuxtLink class="home-hero-editorial__button home-hero-editorial__button--primary" to="/stockists">
           {{ hero.stockists }}
         </NuxtLink>
-        <a class="home-hero-editorial__button" :href="wholesaleWhatsAppUrl(lang)">
+        <a class="home-hero-editorial__button" :href="wholesaleWhatsAppUrl(lang)" data-portal-event="click_whatsapp_wholesale">
           {{ hero.wholesale }}
         </a>
       </div>

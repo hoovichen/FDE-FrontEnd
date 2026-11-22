@@ -33,8 +33,8 @@ const nuxtChunkExceptions = [
   /\.value\)return!1;const [\w$]+=[\w$]+\.(placeholder)(?====""\?\[10,10\]:)/gdu,
   /\?\[10,10\]:[\w$]+\.(placeholder)(?=;if\(![\w$]+\)return!1)/gdu,
   // Vue's compiled bindings for the app's search fields and contact dock.
-  /"stockists-tools"\},[\w$]+=\["(placeholder)(?="\],[\w$]+=\{class:"stockists-filters")/gdu,
-  /class:"stockists-search",type:"search",(placeholder)(?=:[\w$]+\.value\.searchPlaceholder,autocomplete:"off")/gdu,
+  /stockists-location-status",role:"status"\},[\w$]+=\["(placeholder)(?=","aria-label"\],[\w$]+=\{class:"stockists-filters")/gdu,
+  /class:"stockists-search",type:"search",(placeholder)(?=:[\w$]+\.value\.searchPlaceholder,"aria-label":[\w$]+\.value\.searchPlaceholder,autocomplete:"off")/gdu,
   /"faq-group__filter"\},[\w$]+=\["value","onInput","(placeholder)(?="\])/gdu,
   /\.target\.value\),(placeholder)(?=:[\w$]+\.ui\.classicFilterPlaceholder\},null,40,)/gdu,
   /"faq-search__box"\},[\w$]+=\["(placeholder)(?=","onKeydown"\])/gdu,
@@ -148,7 +148,7 @@ async function checkRenderedPages(vercel) {
     }
 
     const checks = ['zh', 'en', 'bm'].flatMap(locale => (
-      ['/', `/${locale}`, '/products', '/products/green-cap', '/stockists', '/contact',
+      ['/', `/${locale}`, '/products', '/products/green-cap', '/stockists', '/stockists/ipoh', '/wholesale', '/contact',
         `/faq/${locale}`, `/blog/${locale}/hello-fire-dragon`]
         .map(path => ({ locale, path }))
     ))

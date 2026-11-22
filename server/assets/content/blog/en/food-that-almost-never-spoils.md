@@ -157,7 +157,7 @@ introduce new bacteria.
 
 For sauces especially,  
 **clean utensils and tightly closing the lid**  
-matter more than most people realize.
+matter more than most people realise.
 
 ---
 

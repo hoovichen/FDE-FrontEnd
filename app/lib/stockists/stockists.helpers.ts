@@ -153,3 +153,27 @@ export function formatPhoneMY(phoneRaw?: string) {
     return `${num.slice(0, 4)} ${num.slice(4, 8)} ${num.slice(8)}`
   }
 }
+
+export interface StockistCoordinates {
+  latitude: number
+  longitude: number
+}
+
+export function stockistCoordinates(stockist: StockistBase): StockistCoordinates | null {
+  const match = stockist.mapQuery?.trim().match(/^(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)$/)
+  if (!match) return null
+
+  const latitude = Number(match[1])
+  const longitude = Number(match[2])
+  if (Math.abs(latitude) > 90 || Math.abs(longitude) > 180) return null
+  return { latitude, longitude }
+}
+
+export function stockistDistanceKm(origin: StockistCoordinates, destination: StockistCoordinates) {
+  const radians = Math.PI / 180
+  const dLat = (destination.latitude - origin.latitude) * radians
+  const dLon = (destination.longitude - origin.longitude) * radians
+  const a = Math.sin(dLat / 2) ** 2 +
+    Math.cos(origin.latitude * radians) * Math.cos(destination.latitude * radians) * Math.sin(dLon / 2) ** 2
+  return 6371 * 2 * Math.asin(Math.sqrt(Math.min(1, a)))
+}

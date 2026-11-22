@@ -15,7 +15,7 @@ export const HOME_TEXT: Record<LangCode, HomeI18nText> = {
       'Small-batch, handmade chilli sauces crafted in Pantai Remis, Perak. Explore our signature sauces, everyday cooking ideas, and brand stories.',
     ogTitle: 'Handmade Chilli Sauces from Pantai Remis',
     ogDescription:
-      'Authentic Malaysian flavors, crafted in small batches — perfect for home cooking and gifting.'
+      'Authentic Malaysian flavours, crafted in small batches — perfect for home cooking and gifting.'
   },
   zh: {
     title: '火龙企业 — 班台手作辣椒酱｜马来西亚本土风味',

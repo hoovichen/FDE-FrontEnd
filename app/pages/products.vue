@@ -2,7 +2,6 @@
 import { useProductsList } from '~/composables/useProducts'
 import { useSeoPage } from '~/composables/useSeoPage'
 import { PRODUCTS_PAGE_TEXT } from '~/locales/seo.products'
-import { Analytics } from '@vercel/analytics/nuxt'
 import { SpeedInsights } from "@vercel/speed-insights/nuxt"
 const { sorted: products, sortBy, ui } = useProductsList()
 const config = useRuntimeConfig()
@@ -39,7 +38,6 @@ useHead(() => ({
 
 <template>
   <SpeedInsights />
-  <Analytics />
   <section class="page-products">
     <div class="page-products__header">
       <div>
@@ -66,7 +64,7 @@ useHead(() => ({
             </div>
           </div>
           <div class="card__body">
-            <h3 class="card__title">{{ p.name }}</h3>
+            <h3 class="card__title"><ProductDisplayName :name="p.name" /></h3>
             <p v-if="p.summary" class="card__summary">{{ p.summary }}</p>
           </div>
         </NuxtLink>

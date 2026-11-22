@@ -46,7 +46,7 @@ export const HOME_REDESIGN_TEXT: Record<LangCode, {
     faq: string
     blog: string
   }
-  motion: string
+  brandPromise: string
   footerCta: {
     heading: string
     text: string
@@ -57,7 +57,7 @@ export const HOME_REDESIGN_TEXT: Record<LangCode, {
     announcement: 'Explore our latest recipes & creations',
     nav: {
       home: 'Home',
-      catalog: 'Catalog',
+      catalog: 'Catalogue',
       stockists: 'Where to buy',
       mobileTitle: 'Mobile navigation',
       contact: 'Contact',
@@ -99,7 +99,7 @@ export const HOME_REDESIGN_TEXT: Record<LangCode, {
       faq: 'FAQ',
       blog: 'Stories',
     },
-    motion: 'Built for everyday cooking.',
+    brandPromise: 'Built for everyday cooking.',
     footerCta: {
       heading: 'Find us at our partnered stores',
       text: "We're gradually expanding, more locations coming soon.",
@@ -152,7 +152,7 @@ export const HOME_REDESIGN_TEXT: Record<LangCode, {
       faq: '常见问题',
       blog: '故事记录',
     },
-    motion: '为日常料理而生。',
+    brandPromise: '为日常料理而生。',
     footerCta: {
       heading: '寻找我们的合作门店',
       text: '我们正在逐步拓展，更多地点即将加入。',
@@ -205,7 +205,7 @@ export const HOME_REDESIGN_TEXT: Record<LangCode, {
       faq: 'FAQ',
       blog: 'Cerita',
     },
-    motion: 'Dibuat untuk masakan harian.',
+    brandPromise: 'Dibuat untuk masakan harian.',
     footerCta: {
       heading: 'Cari kami di kedai rakan niaga',
       text: 'Kami sedang berkembang secara berperingkat, lebih banyak lokasi akan datang.',

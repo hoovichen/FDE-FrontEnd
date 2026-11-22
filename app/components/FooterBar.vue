@@ -26,6 +26,7 @@ const utilityLinks = computed(() => [
       <h2 id="footer-stockists-title" class="footer__cta-title">{{ cta.heading }}</h2>
       <p class="footer__cta-text">{{ cta.text }}</p>
       <NuxtLink class="footer__cta-button" to="/stockists">{{ cta.button }}</NuxtLink>
+      <WholesaleEntry class="footer__wholesale" />
       <div class="footer__rule" aria-hidden="true" />
     </section>
 

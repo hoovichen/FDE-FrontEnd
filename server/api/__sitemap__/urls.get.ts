@@ -1,3 +1,5 @@
+import { STOCKIST_CITIES } from '../../../app/lib/stockists/stockists.cities'
+
 export default defineEventHandler(async () => {
   const assets = useStorage('assets:server')
 
@@ -63,6 +65,10 @@ export default defineEventHandler(async () => {
         priority: 0.6
       })
     }
+  }
+
+  for (const city of STOCKIST_CITIES) {
+    result.push({ loc: city.path, changefreq: 'weekly', priority: 0.6 })
   }
 
   return result

@@ -125,12 +125,24 @@
   object-fit: contain;
   object-position: center;
   transform: none;
-  transition: transform .22s ease;
 }
 
-.page-products .product-card:hover .card__main-NuxtImg,
-.page-products .product-card:hover .card__main-img {
-  transform: translateY(-4px);
+@media (prefers-reduced-motion: no-preference) {
+  .page-products .card__main-NuxtImg,
+  .page-products .card__main-img {
+    transition: transform .22s ease;
+  }
+
+  .page-products .product-card:hover .card__main-NuxtImg,
+  .page-products .product-card:hover .card__main-img {
+    transform: translateY(-4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-products .product-card {
+    transition: none;
+  }
 }
 
 .page-products .card__body {

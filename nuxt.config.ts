@@ -91,6 +91,7 @@ export default defineNuxtConfig({
       { loc: '/about', priority: 0.8, changefreq: 'monthly' },
       { loc: '/contact', priority: 0.7, changefreq: 'monthly' },
       { loc: '/products', priority: 0.9, changefreq: 'weekly' },
+      { loc: '/wholesale', priority: 0.7, changefreq: 'monthly' },
       { loc: '/reviews', priority: 0.6, changefreq: 'weekly' },
       { loc: '/recipes', priority: 0.6, changefreq: 'monthly' },
       { loc: '/faq', priority: 0.6, changefreq: 'monthly' },

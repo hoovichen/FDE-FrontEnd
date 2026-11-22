@@ -29,6 +29,7 @@ export interface StockistBase {
     state?: string
     city?: string
     address?: string
+    openingHours?: string
 
     /** 直接放 Google Maps 链接（最省事） */
     mapUrl?: string

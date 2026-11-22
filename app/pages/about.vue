@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { useAboutPage } from '~/composables/useAbout'
-import { Analytics } from '@vercel/analytics/nuxt'
 import { SpeedInsights } from "@vercel/speed-insights/nuxt"
 const { ui, seo, base, jsonLd, lang } = useAboutPage()
 
@@ -30,7 +29,6 @@ const storyRoute = computed(() => `/blog/${lang.value}/the-road-before-firedrago
 </script>
 
 <template>
-  <Analytics />
   <SpeedInsights />
   <section class="about-page">
     <header class="about-hero">

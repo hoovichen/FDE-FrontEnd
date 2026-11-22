@@ -33,7 +33,8 @@ const ui = computed(() => HOME_REDESIGN_TEXT[l.value])
       reverse
       tone="olive"
     />
-    <HomeMotionBar />
+    <p class="home-brand-promise">{{ ui.brandPromise }}</p>
     <HomeResourceLinks />
+    <HomeMobileActions />
   </div>
 </template>

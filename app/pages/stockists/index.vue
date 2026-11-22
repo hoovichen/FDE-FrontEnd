@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { useLanguage } from '~/composables/useLanguage'
 import { STOCKISTS_UI, type LangCode } from '~/locales/stockists/stockists.ui'
-import { STOCKISTS_BASE } from '~/lib/stockists/stockists.data'
-import { buildMapsHref, filterStockists, groupByStateCity, formatPhoneMY, getCityOptions, getStateOptions, filterByStateCity } from '~/lib/stockists/stockists.helpers'
+import { ACTIVE_STOCKISTS, stockistCityPath } from '~/lib/stockists/stockists.cities'
+import { filterStockists, groupByStateCity, getCityOptions, getStateOptions, filterByStateCity, stockistCoordinates, stockistDistanceKm, type StockistCoordinates } from '~/lib/stockists/stockists.helpers'
 
 const { lang } = useLanguage()
 const l = computed(() => (lang.value as LangCode) || 'en')
@@ -11,39 +11,76 @@ const ui = computed(() => STOCKISTS_UI[l.value])
 
 const q = ref('')
 
-const activeList = computed(() => STOCKISTS_BASE.filter(s => s.active))
-// const filtered = computed(() => filterStockists(activeList.value, q.value))
-// const grouped = computed(() => groupByStateCity(filtered.value))
-const stateSel = ref('') // '' 表示 All
-const citySel = ref('')  // '' 表示 All
-
-// dropdown 选项（从 activeList 来）
-const stateOptions = computed(() => getStateOptions(activeList.value))
-// 如果选了 state，可以进一步缩小 city 选项（更贴心）
-const cityOptions = computed(() => {
-    const list = filterByStateCity(activeList.value, stateSel.value, '')
-    return getCityOptions(list)
-})
-
-// 过滤：先 state/city，再 search
-const filtered = computed(() => {
-    const byRegion = filterByStateCity(activeList.value, stateSel.value, citySel.value)
-    return filterStockists(byRegion, q.value)
-})
-
+const stateSel = ref('')
+const citySel = ref('')
+const stateOptions = getStateOptions(ACTIVE_STOCKISTS)
+const cityOptions = computed(() => getCityOptions(filterByStateCity(ACTIVE_STOCKISTS, stateSel.value)))
+const activeCitiesCount = getCityOptions(ACTIVE_STOCKISTS).length
+const filtered = computed(() => filterStockists(
+    filterByStateCity(ACTIVE_STOCKISTS, stateSel.value, citySel.value), q.value
+))
 const grouped = computed(() => groupByStateCity(filtered.value))
-const activeCitiesCount = computed(() => getCityOptions(activeList.value).length)
 
-// state 改变时：如果当前 city 不属于该 state，自动清空 city
 watch(stateSel, () => {
-    if (!citySel.value) return
-    const ok = cityOptions.value.includes(citySel.value)
-    if (!ok) citySel.value = ''
+    if (citySel.value && !cityOptions.value.includes(citySel.value)) citySel.value = ''
 })
 
-function detailRoute(slug: string) {
-    return `/stockists/${encodeURIComponent(slug)}`
+const origin = ref<StockistCoordinates | null>(null)
+const locationStatus = ref<'idle' | 'pending' | 'denied' | 'unavailable'>('idle')
+const ranked = computed(() => {
+    const nearby = origin.value
+    if (!nearby) return []
+    return filtered.value
+        .map(stockist => {
+            const coordinates = stockistCoordinates(stockist)
+            return { stockist, distanceKm: coordinates ? stockistDistanceKm(nearby, coordinates) : null }
+        })
+        .sort((a, b) => (a.distanceKm ?? Infinity) - (b.distanceKm ?? Infinity))
+})
+
+let stopLocation: (() => void) | undefined
+function findNearby() {
+    origin.value = null
+    if (!navigator.geolocation) {
+        locationStatus.value = 'unavailable'
+        return
+    }
+    stopLocation?.()
+    locationStatus.value = 'pending'
+    let settled = false
+    const timeout = window.setTimeout(() => fail('unavailable'), 3000)
+
+    stopLocation = () => {
+        settled = true
+        window.clearTimeout(timeout)
+    }
+    function fail(status: 'denied' | 'unavailable') {
+        if (settled) return
+        stopLocation?.()
+        locationStatus.value = status
+    }
+
+    navigator.geolocation.getCurrentPosition(({ coords }) => {
+        if (settled) return
+        stopLocation?.()
+        origin.value = { latitude: coords.latitude, longitude: coords.longitude }
+        locationStatus.value = 'idle'
+    }, error => fail(error.code === 1 ? 'denied' : 'unavailable'), {
+        timeout: 3000,
+        maximumAge: 60000
+    })
 }
+
+function clearFilters() {
+    q.value = ''
+    stateSel.value = ''
+    citySel.value = ''
+    origin.value = null
+    stopLocation?.()
+    locationStatus.value = 'idle'
+}
+
+onBeforeUnmount(() => stopLocation?.())
 
 useSeoMeta({
     title: () => `${ui.value.title} - Fire Dragon`,
@@ -63,7 +100,7 @@ useSeoMeta({
             </header>
 
             <div class="stockists-layout">
-                <aside class="stockists-panel" aria-label="Stockist filters">
+                <aside class="stockists-panel" :aria-label="ui.filters">
                     <div class="stockists-stats">
                         <div>
                             <strong>{{ filtered.length }}</strong>
@@ -80,75 +117,60 @@ useSeoMeta({
                     </div>
 
                     <div class="stockists-tools">
-                        <input v-model="q" class="stockists-search" type="search" :placeholder="ui.searchPlaceholder"
+                        <button class="stockists-nearby" type="button" data-portal-event="stockist_near_me"
+                            :disabled="locationStatus === 'pending'" @click="findNearby">
+                            {{ ui.nearMe }}
+                        </button>
+                        <p v-if="locationStatus !== 'idle'" class="stockists-hint stockists-location-status" role="status">
+                            {{ ui.locationStatus[locationStatus] }}
+                        </p>
+                        <input v-model="q" class="stockists-search" type="search" :placeholder="ui.searchPlaceholder" :aria-label="ui.searchPlaceholder"
                             autocomplete="off" />
 
                         <div class="stockists-filters">
-                            <select v-model="stateSel" class="stockists-select" aria-label="Filter by state">
+                            <select v-model="stateSel" class="stockists-select" :aria-label="ui.allStates">
                                 <option value="">{{ ui.allStates }}</option>
                                 <option v-for="s in stateOptions" :key="s" :value="s">{{ s }}</option>
                             </select>
 
-                            <select v-model="citySel" class="stockists-select" aria-label="Filter by city">
+                            <select v-model="citySel" class="stockists-select" :aria-label="ui.allCities">
                                 <option value="">{{ ui.allCities }}</option>
-                                <option v-for="c in cityOptions" :key="c" :value="c">{{ c }}</option>
+                                <option v-for="c in cityOptions" :key="c" :value="c">{{ ui.cityName(c) }}</option>
                             </select>
 
-                            <button class="stockists-clear" type="button" @click="q = ''; stateSel = ''; citySel = ''"
-                                v-if="q || stateSel || citySel">
+                            <button class="stockists-clear" type="button" @click="clearFilters"
+                                v-if="q || stateSel || citySel || origin">
                                 {{ ui.clear }}
                             </button>
                         </div>
-                        <span class="stockists-hint muted">{{ ui.groupLabel }}</span>
+                        <span class="stockists-hint muted">{{ origin ? ui.nearest : ui.groupLabel }}</span>
                     </div>
                 </aside>
 
-                <div v-if="filtered.length" class="stockists-groups">
+                <section v-if="origin && ranked.length" class="stockists-groups" data-stockists-ranked aria-labelledby="nearby-stockists-title">
+                    <h2 id="nearby-stockists-title" class="stockists-stateTitle">{{ ui.nearest }}</h2>
+                    <div class="stockists-list">
+                        <StockistCard v-for="{ stockist, distanceKm } in ranked" :key="stockist.key"
+                            :s="stockist" :ui="ui" :distance-km="distanceKm" />
+                    </div>
+                </section>
+
+                <div v-else-if="filtered.length" class="stockists-groups">
                     <div v-for="(cities, state) in grouped" :key="state" class="stockists-state">
                         <div class="stockists-stateHead">
                             <h2 class="stockists-stateTitle">{{ state }}</h2>
                         </div>
 
                         <div v-for="(items, city) in cities" :key="city" class="stockists-city">
-                            <h3 class="stockists-cityTitle">{{ city }}</h3>
+                            <h3 class="stockists-cityTitle">
+                                <NuxtLink v-if="items[0]?.city" :to="stockistCityPath(city)" data-stockists-city-link>
+                                    {{ ui.cityName(city) }}
+                                </NuxtLink>
+                                <template v-else>{{ city }}</template>
+                            </h3>
 
                             <div class="stockists-list">
-                                <article v-for="s in items" :key="s.key" class="stockist-card">
-                                    <a v-if="s.image" class="stockist-card__media" :href="buildMapsHref(s)"
-                                        target="_blank" rel="noopener" :aria-label="`${ui.openMaps} · ${s.name}`">
-                                        <img :src="s.image" :alt="s.name" loading="lazy" decoding="async" />
-                                    </a>
-                                    <StockistMapPreview v-else :stockist="s" :label="ui.openMaps" :pending-label="ui.pinPending" />
-
-                                    <div class="stockist-card__body">
-                                        <div class="stockist-card__top">
-                                            <div>
-                                                <div class="stockist-card__name">{{ s.name }}</div>
-                                                <div class="stockist-card__place muted">
-                                                    <span v-if="s.city">{{ s.city }}</span>
-                                                    <span v-if="s.city && s.state">, </span>
-                                                    <span v-if="s.state">{{ s.state }}</span>
-                                                </div>
-                                            </div>
-                                            <div v-if="s.code" class="stockist-card__code muted">#{{ s.code }}</div>
-                                        </div>
-
-                                        <div class="stockist-card__meta muted">
-                                            <div v-if="s.address">{{ s.address }}</div>
-                                            <div v-else>（地址待补充）</div>
-                                            <div v-if="s.phoneRaw">{{ formatPhoneMY(s.phoneRaw) }}</div>
-                                        </div>
-
-                                        <div class="stockist-card__actions">
-                                            <NuxtLink :to="detailRoute(s.key)" class="stockist-card__detail"
-                                                :aria-label="`${ui.viewDetails} · ${s.name}`">{{ ui.viewDetails }}</NuxtLink>
-                                            <a v-if="s.mapUrl || s.mapQuery" class="stockist-card__maps" :href="buildMapsHref(s)" target="_blank"
-                                                rel="noopener" @click.stop>
-                                                {{ ui.openMaps }}
-                                            </a>
-                                        </div>
-                                    </div>
-                                </article>
+                                <StockistCard v-for="s in items" :key="s.key" :s="s" :ui="ui" />
                             </div>
                         </div>
                     </div>
@@ -159,6 +181,7 @@ useSeoMeta({
                     <p class="muted">{{ ui.emptyDesc }}</p>
                 </div>
             </div>
+            <WholesaleEntry />
         </div>
     </section>
 </template>

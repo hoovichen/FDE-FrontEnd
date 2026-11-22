@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { useContactPage } from '~/composables/useContact'
-import { Analytics } from '@vercel/analytics/nuxt'
 import { SpeedInsights } from "@vercel/speed-insights/nuxt"
 const { ui, seo, jsonLd, name, email, message, sent, buildWaHref, onSubmit, base, honey, submitViaApi, submitting, submitOk, submitError, } = useContactPage()
 
@@ -26,7 +25,6 @@ useHead(() => ({
 
 
 <template>
-  <Analytics />
   <SpeedInsights />
   <section class="contact-page">
     <header class="contact-head">

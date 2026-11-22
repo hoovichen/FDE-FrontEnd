@@ -9,7 +9,7 @@ export interface RecipesI18nText {
 export const RECIPES_TEXT: Record<LangCode, RecipesI18nText> = {
   en: {
     title: 'Everyday Cooking Inspiration',
-    desc: 'Learn how our sauces can elevate the flavor of your next meal',
+    desc: 'Learn how our sauces can elevate the flavour of your next meal',
     viewAll: 'View All Recipes'
   },
   zh: {

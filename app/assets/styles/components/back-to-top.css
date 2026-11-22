@@ -274,4 +274,11 @@
   .fdg-chat-panel-leave-active {
     transition: none;
   }
+
+  .fdg-floatdock__button:hover,
+  .fdg-floatdock__button:active,
+  .fdg-btt:hover,
+  .fdg-btt:active {
+    transform: none;
+  }
 }
