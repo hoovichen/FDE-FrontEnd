@@ -105,8 +105,8 @@
 }
 
 .contact-page .btn-primary {
-  border: 1px solid var(--fdg-color-olive);
-  background: var(--fdg-color-olive);
+  border: 1px solid var(--color-brand);
+  background: var(--color-brand);
   color: var(--fdg-color-white);
 }
 
@@ -116,9 +116,9 @@
 }
 
 .contact-page .btn-ghost {
-  border: 1px solid rgba(16, 21, 17, .14);
+  border: 1px solid var(--fdg-color-maroon);
   background: var(--fdg-color-white);
-  color: var(--fdg-color-ink);
+  color: var(--fdg-color-maroon);
 }
 
 .sent-tip,

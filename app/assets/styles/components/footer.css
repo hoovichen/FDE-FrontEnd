@@ -1,5 +1,5 @@
 .footer {
-  background: var(--fdg-color-soft-blue);
+  background: var(--fdg-color-paper);
   color: var(--fdg-color-ink);
   font-family: var(--fdg-font-family);
 }
@@ -37,7 +37,7 @@
   min-height: 58px;
   padding: 0 34px;
   border-radius: var(--fdg-radius-pill);
-  background: var(--fdg-color-olive);
+  background: var(--color-brand);
   color: var(--fdg-color-white);
   text-decoration: none;
   font-size: 12px;
@@ -45,7 +45,7 @@
 }
 
 .footer__cta-button:hover {
-  background: #46653e;
+  background: var(--fdg-color-maroon);
 }
 
 .footer__rule {

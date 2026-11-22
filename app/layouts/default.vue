@@ -1,5 +1,10 @@
 <script setup lang="ts">
 const route = useRoute()
+const { lang } = useLanguage()
+useHead(() => {
+  const pageLanguage = typeof route.params.lang === 'string' ? route.params.lang : lang.value
+  return { htmlAttrs: { lang: pageLanguage === 'bm' ? 'ms' : pageLanguage } }
+})
 const isHome = computed(() => route.path === '/')
 </script>
 

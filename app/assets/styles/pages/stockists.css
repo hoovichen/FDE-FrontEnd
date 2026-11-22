@@ -1,6 +1,7 @@
 .stockists-page {
   width: 100%;
   padding: clamp(42px, 7vw, 88px) 0 clamp(70px, 9vw, 118px);
+  padding-inline-end: max(64px, calc(env(safe-area-inset-right) + 52px));
   background: var(--fdg-color-white);
   color: var(--fdg-color-ink);
   font-family: var(--fdg-font-family);
@@ -21,7 +22,7 @@
 .stockists-title {
   margin: 0;
   color: var(--fdg-color-ink);
-  font-size: clamp(40px, 6vw, 82px);
+  font-size: clamp(24px, 3.15vw, 58px);
   font-weight: 420;
   line-height: .98;
   letter-spacing: 0;
@@ -49,7 +50,7 @@
   gap: 20px;
   padding: 20px;
   border: 1px solid rgba(16, 21, 17, .1);
-  background: #f8faf8;
+  background: var(--fdg-color-paper);
 }
 
 .stockists-stats {
@@ -111,7 +112,7 @@
 
 .stockists-search:focus,
 .stockists-select:focus {
-  border-color: var(--fdg-color-olive);
+  border-color: var(--fdg-color-maroon);
 }
 
 .stockists-filters {
@@ -122,10 +123,10 @@
 .stockists-clear,
 .stockists-nearby {
   min-height: 42px;
-  border: 1px solid rgba(16, 21, 17, .14);
+  border: 1px solid var(--fdg-color-maroon);
   border-radius: var(--fdg-radius-pill);
   padding: 0 16px;
-  color: var(--fdg-color-ink);
+  color: var(--fdg-color-maroon);
   background: var(--fdg-color-white);
   font: inherit;
   font-size: 12px;
@@ -134,9 +135,9 @@
 }
 
 .stockists-nearby {
-  border-color: var(--fdg-color-olive);
+  border-color: var(--color-brand);
   color: var(--fdg-color-white);
-  background: var(--fdg-color-olive);
+  background: var(--color-brand);
 }
 
 .stockists-nearby:disabled {
@@ -189,7 +190,7 @@
 
 .stockists-cityTitle {
   margin: 0;
-  color: var(--fdg-color-olive);
+  color: var(--fdg-color-maroon);
   font-size: 12px;
   font-weight: 820;
   letter-spacing: .08em;
@@ -216,12 +217,12 @@
 }
 
 .stockists-page .stockist-card:hover {
-  background: #f8faf8;
+  background: var(--fdg-color-paper);
 }
 
 .stockists-page .stockist-card__media {
   min-height: 124px;
-  background: linear-gradient(90deg, #edf2f1, #f8f9f6);
+  background: var(--fdg-color-paper);
   overflow: hidden;
 }
 
@@ -264,16 +265,10 @@
   line-height: 1.12;
 }
 
-.stockists-page .stockist-card__place,
-.stockists-page .stockist-card__code {
+.stockists-page .stockist-card__place {
   color: var(--fdg-color-muted);
   font-size: 12px;
   line-height: 1.35;
-}
-
-.stockists-page .stockist-card__code {
-  flex: 0 0 auto;
-  font-weight: 760;
 }
 
 .stockists-page .stockist-card__meta {
@@ -287,43 +282,50 @@
 
 .stockists-page .stockist-card__actions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  gap: 8px;
 }
 
-.stockists-page .stockist-card__detail {
-  color: var(--fdg-color-olive);
-  font-size: 12px;
-  font-weight: 820;
-}
-
-.stockists-page .stockist-card__detail::after {
-  position: absolute;
-  inset: 0;
-  content: "";
-}
-
+.stockists-page .stockist-card__detail,
 .stockists-page .stockist-card__maps {
-  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 34px;
-  border: 1px solid rgba(16, 21, 17, .14);
+  min-height: 44px;
+  border: 1px solid;
   border-radius: var(--fdg-radius-pill);
-  padding: 0 13px;
-  color: var(--fdg-color-ink);
-  background: var(--fdg-color-white);
+  padding: 4px 12px;
   font-size: 12px;
-  font-weight: 820;
+  font-weight: 750;
   text-decoration: none;
+}
+
+.stockists-page .stockist-card__detail {
+  border-color: currentColor;
+  color: var(--fdg-color-maroon);
+}
+
+.stockists-page .stockist-card__maps {
+  border-color: var(--color-brand);
+  color: var(--fdg-color-white);
+  background: var(--color-brand);
+}
+
+.stockists-page .stockist-card__meta a {
+  width: fit-content;
+  color: var(--fdg-color-maroon);
+  text-underline-offset: 3px;
+}
+
+.stockists-page .wholesale-entry {
+  margin-top: 32px;
 }
 
 .stockists-empty {
   padding: 34px;
   border: 1px solid rgba(16, 21, 17, .1);
-  background: #f8faf8;
+  background: var(--fdg-color-paper);
 }
 
 .stockists-empty h2 {
@@ -354,7 +356,7 @@
 
 @media (max-width: 620px) {
   .stockists-title {
-    font-size: clamp(34px, 14vw, 56px);
+    font-size: clamp(21px, 6.5vw, 44px);
   }
 
   .stockists-page .stockist-card {
@@ -371,16 +373,36 @@
   }
 
   .stockists-page .stockist-card__body {
-    padding: 14px 16px 16px;
+    gap: 8px;
+    padding: 10px 12px;
   }
 
-  .stockists-page .stockist-card__top,
-  .stockists-page .stockist-card__actions {
-    display: grid;
-    justify-content: stretch;
+  .stockists-page {
+    padding-top: 28px;
   }
 
-  .stockists-page .stockist-card__maps {
-    width: 100%;
+  .stockists-head {
+    margin-bottom: 22px;
   }
+
+  .stockists-panel {
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .stockists-stats div {
+    padding: 8px;
+  }
+
+  .stockists-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stockists-filters .stockists-clear {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 1320px) {
+  .stockists-page { padding-inline-end: 0; }
 }

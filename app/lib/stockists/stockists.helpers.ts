@@ -17,12 +17,10 @@ export function filterStockists(list: StockistBase[], q: string) {
   return list.filter(s => {
     const hay = [
       s.name,
-      s.code,
       s.phoneRaw,
       s.state,
       s.city,
       s.address,
-      ...(s.agent ? [s.agent] : []),
     ]
       .filter(Boolean)
       .join(' ')
@@ -82,76 +80,16 @@ export function filterByStateCity(list: StockistBase[], state?: string, city?: s
 
 
 export function formatPhoneMY(phoneRaw?: string) {
-  const raw = (phoneRaw || '').trim()
-  if (!raw) return ''
+  const raw = phoneRaw?.trim().replace(/[() .-]/g, '') ?? ''
+  const national = raw.replace(/^\+?60/, '0')
+  const match = national.match(/^(011)(\d{4})(\d{4})$/) ??
+    national.match(/^(01[02-9])(\d{3})(\d{4})$/) ??
+    national.match(/^(03)(\d{4})(\d{4})$/) ??
+    national.match(/^(0[4-79]|08[2-9])(\d{3})(\d{4})$/)
+  if (!match) return null
 
-  // 去掉空格、括号、短横、点号等，但保留 +
-  const cleaned = raw.replace(/[^\d+]/g, '')
-
-  // +60xxxxxxxxxx
-  if (cleaned.startsWith('+60')) {
-    return formatNational(cleaned.slice(3))
-  }
-
-  // 60xxxxxxxxxx
-  if (cleaned.startsWith('60')) {
-    return formatNational(cleaned.slice(2))
-  }
-
-  // 0xxxxxxxxxx
-  if (cleaned.startsWith('0')) {
-    return formatNational(cleaned.slice(1))
-  }
-
-  // 兜底：纯数字
-  return formatNational(cleaned)
-
-  /**
-   * restDigits = 去掉国家码 / 0 之后的号码
-   */
-  function formatNational(restDigits: string) {
-    const d = restDigits.replace(/\D/g, '')
-    if (!d) return ''
-
-    /**
-     * ✅ 手机号规则
-     */
-
-    // 011 开头（11 位）
-    if (d.startsWith('11') && d.length === 9) {
-      // 11 + 4 + 4
-      return `(+60) 11-${d.slice(2, 6)} ${d.slice(6)}`
-    }
-
-    // 01x（除 011）→ 9~10 位（去掉 0 后通常 8 位）
-    if (d.startsWith('1') && d.length >= 8) {
-      const prefix = d.slice(0, 2)
-      const rest = d.slice(2)
-      return `(+60) ${prefix}-${group(rest)}`
-    }
-
-    /**
-     * ✅ 固话规则（03 / 04 / 05 / 06 / 07 / 09）
-     * 去掉 0 后通常 8~9 位
-     */
-    if (d.length === 8 || d.length === 9) {
-      const area = d.slice(0, 2)
-      const rest = d.slice(2)
-      return `(+60) ${area}-${group(rest)}`
-    }
-
-    /**
-     * 兜底
-     */
-    return `(+60) ${group(d)}`
-  }
-
-  function group(num: string) {
-    if (num.length <= 4) return num
-    if (num.length <= 7) return `${num.slice(0, 3)} ${num.slice(3)}`
-    if (num.length <= 8) return `${num.slice(0, 4)} ${num.slice(4)}`
-    return `${num.slice(0, 4)} ${num.slice(4, 8)} ${num.slice(8)}`
-  }
+  const [, prefix, exchange, line] = match
+  return { label: `${prefix}-${exchange} ${line}`, href: `tel:+60${national.slice(1)}` }
 }
 
 export interface StockistCoordinates {

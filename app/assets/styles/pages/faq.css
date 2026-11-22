@@ -105,9 +105,9 @@
   min-height: 46px;
   align-items: center;
   justify-content: center;
-  border: 1px solid var(--fdg-color-olive);
+  border: 1px solid var(--color-brand);
   border-radius: var(--fdg-radius-pill);
-  background: var(--fdg-color-olive);
+  background: var(--color-brand);
   padding: 0 22px;
   color: var(--fdg-color-white);
   font: inherit;
@@ -117,9 +117,9 @@
 }
 
 .faq-action--ghost {
-  border-color: rgba(16, 21, 17, .16);
+  border-color: var(--fdg-color-maroon);
   background: var(--fdg-color-white);
-  color: var(--fdg-color-ink);
+  color: var(--fdg-color-maroon);
 }
 
 .faq-action:hover {

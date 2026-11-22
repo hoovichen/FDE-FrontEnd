@@ -6,6 +6,8 @@ import { resolve } from 'node:path'
 import { setTimeout as delay } from 'node:timers/promises'
 
 const denylist = /\b(?:TODO|FIXME|XXX|lorem|placeholder|Codex|Claude|dev\s+note|internal)\b|保持轻量|保留安静入口|主导航|文案|占位|设计说明|开发备注/giu
+const stockistCode = /(?:#|%23|&#(?:35|x23);|\\u0023|\\x23)300-[a-z0-9]{4}\b|[a-z][a-z0-9-]+-300-[a-z0-9]{4}\b/giu
+const stockistAssetCode = /^(?:[a-z][a-z0-9-]+-)?300-[a-z0-9]{4}(?:\.|$)/iu
 const priceField = /["']price["']\s*:|[,{]\s*price\s*:/gu
 const quote = /\b(?:RM|MYR)(?:\s|&nbsp;|&#160;|&#xA0;)*\d|\d(?:[\d,.]*)(?:\s|&nbsp;|&#160;|&#xA0;)*(?:RM|MYR)\b/giu
 const offerSchema = /["']@type["']\s*:\s*["'](?:Offer|AggregateOffer)["']/gu
@@ -63,7 +65,7 @@ function checkContent(location, content, html) {
   }
 
   const approved = approvedDenylistOffsets(location, content, html)
-  for (const pattern of [denylist, priceField, quote, offerSchema, sourceMapDirective, debugLog]) {
+  for (const pattern of [denylist, stockistCode, priceField, quote, offerSchema, sourceMapDirective, debugLog]) {
     for (const { 0: match, index } of content.matchAll(pattern)) {
       if (pattern === denylist && approved.has(index)) continue
       const context = content.slice(Math.max(0, index - 45), index + match.length + 45)
@@ -77,6 +79,7 @@ async function checkDirectory(directory, prefix = directory) {
   for (const entry of entries) {
     const path = `${directory}/${entry.name}`
     const location = `${prefix}/${entry.name}`
+    if (stockistAssetCode.test(entry.name)) findings.add(`${location}: unexpected stockist code in public path`)
     if (entry.isSymbolicLink() || /\.map(?:\.(?:br|gz))?$/iu.test(entry.name) ||
       /\.(?:md|mdx|markdown)$/iu.test(entry.name) || entry.name.toLowerCase() === 'docs') {
       findings.add(`${location}: unexpected public file or directory`)

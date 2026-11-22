@@ -3,7 +3,8 @@ import type { StockistBase } from '~/lib/stockists/stockists.types'
 import type { StockistsUiText } from '~/locales/stockists/stockists.ui'
 import { buildMapsHref, formatPhoneMY } from '~/lib/stockists/stockists.helpers'
 
-defineProps<{ s: StockistBase; ui: StockistsUiText; distanceKm?: number | null }>()
+const props = defineProps<{ s: StockistBase; ui: StockistsUiText; distanceKm?: number | null }>()
+const phone = computed(() => formatPhoneMY(props.s.phoneRaw))
 </script>
 
 <template>
@@ -12,7 +13,6 @@ defineProps<{ s: StockistBase; ui: StockistsUiText; distanceKm?: number | null }
             target="_blank" rel="noopener" data-portal-event="stockist_map_open" :aria-label="`${ui.openMaps} · ${s.name}`">
             <img :src="s.image" :alt="s.name" loading="lazy" decoding="async" />
         </a>
-        <StockistMapPreview v-else :stockist="s" :label="ui.openMaps" :pending-label="ui.pinPending" />
 
         <div class="stockist-card__body">
             <div class="stockist-card__top">
@@ -24,7 +24,6 @@ defineProps<{ s: StockistBase; ui: StockistsUiText; distanceKm?: number | null }
                         <span v-if="s.state">{{ s.state }}</span>
                     </div>
                 </div>
-                <div v-if="s.code" class="stockist-card__code muted">#{{ s.code }}</div>
             </div>
 
             <div class="stockist-card__meta muted">
@@ -32,7 +31,7 @@ defineProps<{ s: StockistBase; ui: StockistsUiText; distanceKm?: number | null }
                 <div v-else>{{ ui.addressUnavailable }}</div>
                 <div v-if="s.openingHours">{{ ui.hours }} · {{ s.openingHours }}</div>
                 <div v-if="distanceKm !== null && distanceKm !== undefined">{{ ui.distance(distanceKm) }}</div>
-                <div v-if="s.phoneRaw">{{ formatPhoneMY(s.phoneRaw) }}</div>
+                <a v-if="phone" :href="phone.href">{{ phone.label }}</a>
             </div>
 
             <div class="stockist-card__actions">

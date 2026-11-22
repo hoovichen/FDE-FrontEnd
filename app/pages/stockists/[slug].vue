@@ -13,6 +13,7 @@ const ui = computed(() => STOCKISTS_UI[l.value])
 const slug = computed(() => String(route.params.slug || ''))
 
 const stockist = computed(() => ACTIVE_STOCKISTS.find(s => s.key === slug.value))
+const phone = computed(() => formatPhoneMY(stockist.value?.phoneRaw))
 const city = computed(() => stockist.value ? undefined : STOCKIST_CITIES.find(city => city.path === `/stockists/${slug.value}`))
 const cityName = computed(() => ui.value.cityName(city.value?.name || ''))
 const title = computed(() => {
@@ -32,6 +33,9 @@ useSeoMeta({
 })
 
 useHead(() => {
+    if (stockist.value) {
+        return { link: [{ rel: 'canonical', href: `${siteUrl}/stockists/${stockist.value.key}` }] }
+    }
     if (!city.value) return {}
     const graph = city.value.stockists.map(store => {
         const coordinates = stockistCoordinates(store)
@@ -97,11 +101,10 @@ useHead(() => {
             </header>
 
             <div class="stockist-grid">
-                <aside class="stockist-media">
-                    <figure v-if="stockist.image" class="stockist-photo">
+                <aside v-if="stockist.image" class="stockist-media">
+                    <figure class="stockist-photo">
                         <img :src="stockist.image" :alt="stockist.name" loading="lazy" decoding="async" />
                     </figure>
-                    <StockistMapPreview v-else :stockist="stockist" :label="ui.openMaps" :pending-label="ui.pinPending" />
                 </aside>
 
                 <div class="stockist-info">
@@ -117,9 +120,9 @@ useHead(() => {
                         <p class="stockist-card__text">{{ stockist.openingHours }}</p>
                     </div>
 
-                    <div class="stockist-card" v-if="stockist.phoneRaw">
+                    <div class="stockist-card" v-if="phone">
                         <div class="stockist-card__title">{{ ui.contact }}</div>
-                        <p class="stockist-card__text">{{ formatPhoneMY(stockist.phoneRaw) }}</p>
+                        <p class="stockist-card__text">{{ phone.label }}</p>
                     </div>
 
                     <div class="stockist-card">
@@ -136,7 +139,7 @@ useHead(() => {
                             {{ ui.openMaps }}
                         </a>
 
-                        <a v-if="stockist.phoneRaw" class="btn-ghost" :href="`tel:${stockist.phoneRaw}`">
+                        <a v-if="phone" class="btn-ghost" :href="phone.href">
                             {{ ui.call }}
                         </a>
                     </div>

@@ -517,7 +517,7 @@
 }
 
 .home-split--soft .home-split__copy {
-  background: var(--fdg-color-soft-blue);
+  background: var(--fdg-color-paper);
 }
 
 .home-split--olive .home-split__copy {
@@ -552,7 +552,7 @@
   min-height: 58px;
   padding: 0 34px;
   border-radius: var(--fdg-radius-pill);
-  background: var(--fdg-color-olive);
+  background: var(--color-brand);
   color: var(--fdg-color-white);
   text-decoration: none;
   font-size: 12px;
@@ -560,8 +560,9 @@
 }
 
 .home-split--olive .home-pill-link {
-  background: var(--fdg-color-soft-blue);
-  color: var(--fdg-color-ink);
+  border: 1px solid var(--fdg-color-maroon);
+  background: var(--fdg-color-white);
+  color: var(--fdg-color-maroon);
 }
 
 .home-pill-link:hover {

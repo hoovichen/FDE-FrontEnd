@@ -5,6 +5,7 @@ main { display: block; }
   padding-inline: var(--space-md);
 }
 h1, h2, h3, h4 { line-height: 1.2; margin: 0 0 var(--space-md); }
+h1:lang(zh), h2:lang(zh), h3:lang(zh), h4:lang(zh), h5:lang(zh), h6:lang(zh) { word-break: keep-all; overflow-wrap: anywhere; }
 p { line-height: 1.7; margin: 0 0 var(--space-md); color: var(--color-text); }
 .lead { font-size: 1.125rem; color: var(--color-text-muted); }
 .muted { color: var(--color-text-muted); }

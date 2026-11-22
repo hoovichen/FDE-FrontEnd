@@ -1,6 +1,7 @@
 .stockist-detail {
   width: 100%;
   padding: clamp(34px, 6vw, 74px) 0 clamp(70px, 9vw, 112px);
+  padding-inline-end: max(64px, calc(env(safe-area-inset-right) + 52px));
   background: var(--fdg-color-white);
   color: var(--fdg-color-ink);
   font-family: var(--fdg-font-family);
@@ -19,9 +20,9 @@
   gap: 8px;
   margin-bottom: 22px;
   padding: 8px 14px;
-  border: 1px solid rgba(16, 21, 17, .14);
+  border: 1px solid var(--fdg-color-maroon);
   border-radius: var(--fdg-radius-pill);
-  color: var(--fdg-color-ink);
+  color: var(--fdg-color-maroon);
   background: var(--fdg-color-white);
   text-decoration: none;
   font-size: 12px;
@@ -71,7 +72,7 @@
 
 .stockist-media {
   min-width: 0;
-  background: #f8faf8;
+  background: var(--fdg-color-paper);
 }
 
 .stockist-photo {
@@ -94,6 +95,11 @@
   align-content: start;
   background: var(--fdg-color-white);
   border-left: 1px solid rgba(16, 21, 17, .08);
+}
+
+.stockist-info:first-child {
+  grid-column: 1 / -1;
+  border-left: 0;
 }
 
 .stockist-detail .stockist-card {
@@ -138,15 +144,15 @@
 }
 
 .stockist-actions .btn-primary {
-  border: 1px solid var(--fdg-color-olive);
-  background: var(--fdg-color-olive);
+  border: 1px solid var(--color-brand);
+  background: var(--color-brand);
   color: var(--fdg-color-white);
 }
 
 .stockist-actions .btn-ghost {
-  border: 1px solid rgba(16, 21, 17, .14);
+  border: 1px solid var(--fdg-color-maroon);
   background: var(--fdg-color-white);
-  color: var(--fdg-color-ink);
+  color: var(--fdg-color-maroon);
 }
 
 .stockist-detail h1:not(.stockist-title) {
@@ -190,4 +196,8 @@
   .stockist-photo img {
     transition: none;
   }
+}
+
+@media (min-width: 1320px) {
+  .stockist-detail { padding-inline-end: 0; }
 }

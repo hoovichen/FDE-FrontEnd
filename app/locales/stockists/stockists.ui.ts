@@ -4,7 +4,6 @@ export interface StockistsUiText {
     title: string
     desc: string
     searchPlaceholder: string
-    pinPending: string
     openMaps: string
     emptyTitle: string
     emptyDesc: string
@@ -35,10 +34,9 @@ export interface StockistsUiText {
 export const STOCKISTS_UI: Record<LangCode, StockistsUiText> = {
     zh: {
         title: '线下合作店',
-        desc: '想在附近买到 Fire Dragon？这里是我们目前的合作店列表（持续更新）。',
+        desc: '查找销售火龙产品的门店，查看地址并打开地图。',
         searchPlaceholder: '搜索店名 / 城市 / 州 / 电话…',
         openMaps: '打开地图',
-        pinPending: '门店定位待确认',
         emptyTitle: '暂时找不到匹配的店',
         emptyDesc: '换个关键词试试，例如城市名或店名。',
         backToList: '返回所有店铺',
@@ -70,10 +68,9 @@ export const STOCKISTS_UI: Record<LangCode, StockistsUiText> = {
     },
     en: {
         title: 'Stockists',
-        desc: 'Find Fire Dragon at our partnered stores (list will be updated).',
+        desc: 'Find a store that carries Fire Dragon products and get directions.',
         searchPlaceholder: 'Search name / city / state / phone…',
         openMaps: 'Open Maps',
-        pinPending: 'Store pin pending confirmation',
         emptyTitle: 'No matching stockist',
         emptyDesc: 'Try a different keyword — city or store name.',
         backToList: 'Back to stockist list',
@@ -105,10 +102,9 @@ export const STOCKISTS_UI: Record<LangCode, StockistsUiText> = {
     },
     bm: {
         title: 'Stockists',
-        desc: 'Cari Fire Dragon di kedai rakan niaga kami (akan dikemas kini).',
+        desc: 'Cari kedai yang menjual produk Fire Dragon dan dapatkan arah perjalanan.',
         searchPlaceholder: 'Cari nama / bandar / negeri / telefon…',
         openMaps: 'Buka Peta',
-        pinPending: 'Lokasi kedai belum disahkan',
         emptyTitle: 'Tiada padanan',
         emptyDesc: 'Cuba kata kunci lain — bandar atau nama kedai.',
         backToList: 'Kembali ke senarai kedai',

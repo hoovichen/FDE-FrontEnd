@@ -4,23 +4,13 @@ export interface StockistBase {
     /** 稳定主键（用于前端 key / 未来 DB id 映射） */
     key: string
 
-    /** Legacy listing code */
-    code?: string
-
     /** 店名 */
     name: string
 
     /** 可选：联络 */
     phoneRaw?: string   // ✅ 原始值（excel）
 
-    /** Excel: Tax Entity */
-    taxEntity?: string
 
-    /** Excel: Currency */
-    currency?: string
-
-    /** Excel: Agent */
-    agent?: string
 
     /** 是否启用（Excel: Active） */
     active: boolean

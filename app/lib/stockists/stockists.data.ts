@@ -2,11 +2,9 @@ import type { StockistBase } from './stockists.types'
 
 export const STOCKISTS_BASE: StockistBase[] = [
   {
-    key: "pasar-mini-choong-keet-300-0002",
-    code: "300-0002",
+    key: "pasar-mini-choong-keet",
     name: "Pasar mini Choong Keet",
     phoneRaw: "052820346",
-    agent: "CASH",
     active: true,
     state: "Perak",
     city: "Ipoh",
@@ -15,11 +13,9 @@ export const STOCKISTS_BASE: StockistBase[] = [
     mapQuery: "4.574914,101.0490455",
   },
   {
-    key: "sepetang-local-product-centre-300-0003",
-    code: "300-0003",
+    key: "sepetang-local-product-centre",
     name: "Sepetang Local Product Centre",
     phoneRaw: "0164113432",
-    agent: "CASH",
     active: true,
     state: "Perak",
     city: "Kuala Sepetang",
@@ -28,11 +24,9 @@ export const STOCKISTS_BASE: StockistBase[] = [
     mapQuery: "4.8368115,100.6288337",
   },
   {
-    key: "yan-chang-trading-sdn-bhd-300-0004",
-    code: "300-0004",
+    key: "yan-chang-trading-sdn-bhd",
     name: "Yan Chang Trading Sdn Bhd",
     phoneRaw: "056657528",
-    agent: "CASH",
     active: true,
     state: "Perak",
     city: "Ipoh",
@@ -41,10 +35,8 @@ export const STOCKISTS_BASE: StockistBase[] = [
     mapQuery: "4.5992839,101.0590541"
   },
   {
-    key: "pasar-mini-lima-puluh-sen-300-0006",
-    code: "300-0006",
+    key: "pasar-mini-lima-puluh-sen",
     name: "Pasar Mini Lima Puluh Sen",
-    agent: "CASH",
     active: true,
     state: "Perak",
     city: "Pantai Remis",
@@ -53,11 +45,9 @@ export const STOCKISTS_BASE: StockistBase[] = [
     mapQuery: "4.4511727,100.6273375"
   },
   {
-    key: "sin-weng-heong-foodstuff-manufacturer-300-0008",
-    code: "300-0008",
+    key: "sin-weng-heong-foodstuff-manufacturer",
     name: "Kedai Biskut Sin Eng Heong",
     phoneRaw: "052439659",
-    agent: "CASH",
     active: true,
     state: "Perak",
     city: "Ipoh",
@@ -66,11 +56,9 @@ export const STOCKISTS_BASE: StockistBase[] = [
     mapQuery: "4.5948623,101.0848822"
   },
   {
-    key: "weng-keat-marketing-300-0009",
-    code: "300-0009",
+    key: "weng-keat-marketing",
     name: "Weng Keat Marketing",
     phoneRaw: "055280853",
-    agent: "CASH",
     active: true,
     state: "Perak",
     city: "Ipoh",
@@ -79,11 +67,9 @@ export const STOCKISTS_BASE: StockistBase[] = [
     mapQuery: "4.5995115,101.0575717"
   },
   {
-    key: "yin-onn-trading-300-0010",
-    code: "300-0010",
+    key: "yin-onn-trading",
     name: "Yin Onn Trading",
     phoneRaw: "0183973889",
-    agent: "CASH",
     active: true,
     state: "Perak",
     city: "Malim Nawar",
@@ -92,11 +78,9 @@ export const STOCKISTS_BASE: StockistBase[] = [
     mapQuery: "4.3505768,101.1158446"
   },
   {
-    key: "joo-hong-chan-300-0011",
-    code: "300-0011",
+    key: "joo-hong-chan",
     name: "Joo Hong Chan (Telur Masin)",
     phoneRaw: "057277296",
-    agent: "CASH",
     active: true,
     state: "Perak",
     city: "Kuala Kurau",
@@ -105,10 +89,8 @@ export const STOCKISTS_BASE: StockistBase[] = [
     mapQuery: "5.0202504,100.4317717"
   },
   {
-    key: "chan-food-enterprise-300-0012",
-    code: "300-0012",
+    key: "chan-food-enterprise",
     name: "Chan Food Enterprise",
-    agent: "CASH",
     active: true,
     state: "Perak",
     city: "Gopeng",
@@ -117,11 +99,9 @@ export const STOCKISTS_BASE: StockistBase[] = [
     mapQuery: "4.4653378,101.1678466"
   },
   {
-    key: "pasaraya-chuan-kee-sdn-bhd-300-0013",
-    code: "300-0013",
+    key: "pasaraya-chuan-kee-sdn-bhd",
     name: "Pasaraya Chuan Kee sdn.bhd",
     phoneRaw: "055278766",
-    agent: "CASH",
     active: true,
     state: "Perak",
     city: "Ipoh",
@@ -130,11 +110,9 @@ export const STOCKISTS_BASE: StockistBase[] = [
     mapQuery: "4.6015918,101.0613234"
   },
   {
-    key: "wong-sheng-mini-market-300-0015",
-    code: "300-0015",
+    key: "wong-sheng-mini-market",
     name: "Wong Sheng mini Market",
     phoneRaw: "053596241",
-    agent: "CASH",
     active: true,
     state: "Perak",
     city: "Gopeng",
@@ -143,10 +121,8 @@ export const STOCKISTS_BASE: StockistBase[] = [
     mapQuery: "4.4652501,101.1683108"
   },
   {
-    key: "mun-hor-enterprise-300-0016",
-    code: "300-0016",
+    key: "mun-hor-enterprise",
     name: "Mun Hor Enterprise",
-    agent: "CASH",
     active: true,
     state: "Perak",
     city: "Chenderiang",
@@ -155,10 +131,8 @@ export const STOCKISTS_BASE: StockistBase[] = [
     mapQuery: "4.2647569,101.2373272"
   },
   {
-    key: "perniagaan-sin-ing-ang-300-0017",
-    code: "300-0017",
+    key: "perniagaan-sin-ing-ang",
     name: "Kedai Ubat Perniagaan Sin Ing Ang",
-    agent: "CASH",
     active: true,
     state: "Perak",
     city: "Pantai Remis",
@@ -167,11 +141,9 @@ export const STOCKISTS_BASE: StockistBase[] = [
     mapQuery: "4.4537947,100.6285465"
   },
   {
-    key: "pantai-leong-roasted-prok-300-0018",
-    code: "300-0018",
+    key: "pantai-leong-roasted-prok",
     name: "Pantai Leong Roast Pork",
     phoneRaw: "056777021",
-    agent: "CASH",
     active: true,
     state: "Perak",
     city: "Pantai Remis",
@@ -180,10 +152,8 @@ export const STOCKISTS_BASE: StockistBase[] = [
     mapQuery: "4.4399817,100.6231394"
   },
   {
-    key: "sun-yen-choon-chan-enterprise-300-0019",
-    code: "300-0019",
+    key: "sun-yen-choon-chan-enterprise",
     name: "Sun Yen Choon Chan Enterprise",
-    agent: "CASH",
     active: true,
     state: "Perak",
     city: "Pantai Remis",
@@ -192,11 +162,9 @@ export const STOCKISTS_BASE: StockistBase[] = [
     mapQuery: "4.4538461,100.6284223",
   },
   {
-    key: "sin-loong-fatt-trading-sdn-bhd-300-0020",
-    code: "300-0020",
+    key: "sin-loong-fatt-trading-sdn-bhd",
     name: "Sin Loong Fatt",
     phoneRaw: "052823888",
-    agent: "CASH",
     active: true,
     state: "Perak",
     city: "Ipoh",
@@ -205,10 +173,8 @@ export const STOCKISTS_BASE: StockistBase[] = [
     mapQuery: "4.5544146,101.0748373"
   },
   {
-    key: "yee-seet-fear-300-0021",
-    code: "300-0021",
+    key: "yee-seet-fear",
     name: "Yee Seet Fear",
-    agent: "CASH",
     active: true,
     state: "Perak",
     city: "Ipoh",
@@ -217,11 +183,9 @@ export const STOCKISTS_BASE: StockistBase[] = [
     mapQuery: "4.5967321,101.0820984"
   },
   {
-    key: "greenleaf-eco-life-venture-300-0022",
-    code: "300-0022",
+    key: "greenleaf-eco-life-venture",
     name: "Greenleaf Eco Life Venture",
     phoneRaw: "01135593449",
-    agent: "CASH",
     active: true,
     state: "Pulau Pinang",
     city: "Nibong Tebal",
@@ -230,11 +194,9 @@ export const STOCKISTS_BASE: StockistBase[] = [
     mapQuery: "5.1743095,100.4735541"
   },
   {
-    key: "zhing-liang-heng-trading-300-0024",
-    code: "300-0024",
+    key: "zhing-liang-heng-trading",
     name: "ZHING LIANG HENG TRADING",
     phoneRaw: "0125711948",
-    agent: "CASH",
     active: true,
     state: "Pulau Pinang",
     city: "Simpang Ampat",
@@ -243,11 +205,9 @@ export const STOCKISTS_BASE: StockistBase[] = [
     mapQuery: "5.2671026,100.4716989"
   },
   {
-    key: "ayam-lt-mart-enterprise-300-0025",
-    code: "300-0025",
+    key: "ayam-lt-mart-enterprise",
     name: "Ayam LT Mart Enterprise",
     phoneRaw: "01125994129",
-    agent: "CASH",
     active: true,
     state: "Pulau Pinang",
     city: "Simpang Ampat",
@@ -256,11 +216,9 @@ export const STOCKISTS_BASE: StockistBase[] = [
     mapQuery: "5.2717853,100.4687551"
   },
   {
-    key: "thye-chuan-chan-sdn-bhd-300-0026",
-    code: "300-0026",
+    key: "thye-chuan-chan-sdn-bhd",
     name: "Thye Chuan Chan Sdn Bhd",
     phoneRaw: "045522911",
-    agent: "CASH",
     active: true,
     state: "Pulau Pinang",
     city: "Bukit Mertajam",
@@ -269,11 +227,9 @@ export const STOCKISTS_BASE: StockistBase[] = [
     mapQuery: "5.3276274,100.4796656"
   },
   {
-    key: "yik-kun-mini-market-300-0027",
-    code: "300-0027",
+    key: "yik-kun-mini-market",
     name: "Yik Kun Mini Market",
     phoneRaw: "045887117",
-    agent: "CASH",
     active: true,
     state: "Pulau Pinang",
     city: "Bukit Mertajam",
@@ -282,11 +238,9 @@ export const STOCKISTS_BASE: StockistBase[] = [
     mapQuery: "5.3106482,100.48239"
   },
   {
-    key: "tuck-soon-300-t001",
-    code: "300-T001",
+    key: "tuck-soon",
     name: "Pasar Mini Tuck Soon",
     phoneRaw: "0102265921",
-    agent: "CASH",
     active: true,
     state: "Perak",
     city: "Ipoh",
@@ -295,11 +249,9 @@ export const STOCKISTS_BASE: StockistBase[] = [
     mapQuery: "4.577414,101.1301989"
   },
   {
-    key: "pasar-mini-low-teong-ghee-300-0031",
-    code: "300-0031",
+    key: "pasar-mini-low-teong-ghee",
     name: "PASAR MINI LOW TEONG GHEE",
     phoneRaw: "0165539408",
-    agent: "CASH",
     active: true,
     state: "Perak",
     city: "Pantai Remis",
@@ -308,10 +260,8 @@ export const STOCKISTS_BASE: StockistBase[] = [
     mapQuery: "4.4421714,100.6265176"
   },
   {
-    key: "i-one-mart-300-0032",
-    code: "300-0032",
+    key: "i-one-mart",
     name: "iOne Mart",
-    agent: "CASH",
     active: true,
     state: "Perak",
     city: "Ipoh",
@@ -320,11 +270,9 @@ export const STOCKISTS_BASE: StockistBase[] = [
     mapQuery: "4.5692339,101.1377627"
   },
   {
-    key: "cold-delight-m-sdn-bhd-300-0033",
-    code: "300-0033",
+    key: "cold-delight-m-sdn-bhd",
     name: "Cold Delight (M) Sdn. Bhd.",
     phoneRaw: "0333441618",
-    agent: "CASH",
     active: true,
     state: "Selangor",
     city: "Klang",
@@ -333,11 +281,9 @@ export const STOCKISTS_BASE: StockistBase[] = [
     mapQuery: "3.0651766,101.4512826"
   },
   {
-    key: "old-jetty-trading-300-0034",
-    code: "300-0034",
+    key: "old-jetty-trading",
     name: "OLD JETTY TRADING",
     phoneRaw: "0332891629",
-    agent: "CASH",
     active: true,
     state: "Selangor",
     city: "Kuala Selangor",
@@ -346,11 +292,9 @@ export const STOCKISTS_BASE: StockistBase[] = [
     mapQuery: "3.3478335,101.2517371"
   },
   {
-    key: "bh-fresh-mart-300-0035",
-    code: "300-0035",
+    key: "bh-fresh-mart",
     name: "BH FRESH MART",
     phoneRaw: "0177198221",
-    agent: "CASH",
     active: true,
     state: "Selangor",
     city: "Shah Alam",
@@ -359,11 +303,9 @@ export const STOCKISTS_BASE: StockistBase[] = [
     mapQuery: "3.0989944,101.4611123"
   },
   {
-    key: "big-hia-mart-enterprise-300-0036",
-    code: "300-0036",
+    key: "big-hia-mart-enterprise",
     name: "Big Hia Mart",
     phoneRaw: "0172268221",
-    agent: "CASH",
     active: true,
     state: "Selangor",
     city: "Shah Alam",
@@ -372,10 +314,8 @@ export const STOCKISTS_BASE: StockistBase[] = [
     mapQuery: "3.0986879,101.4450326"
   },
   {
-    key: "uni-sprit-sdn-bhd-300-0037",
-    code: "300-0037",
+    key: "uni-sprit-sdn-bhd",
     name: "Uni Sprit Sdn.Bhd",
-    agent: "CASH",
     active: true,
     state: "Selangor",
     city: "Sekinchan",
@@ -384,11 +324,9 @@ export const STOCKISTS_BASE: StockistBase[] = [
     mapQuery: "3.5066203,101.0977243"
   },
   {
-    key: "hup-lee-chan-sdn-bhd-300-0038",
-    code: "300-0038",
+    key: "hup-lee-chan-sdn-bhd",
     name: "Hup Lee Chan Sdn Bhd",
     phoneRaw: "0333423353",
-    agent: "CASH",
     active: true,
     state: "Selangor",
     city: "Klang",
@@ -397,11 +335,9 @@ export const STOCKISTS_BASE: StockistBase[] = [
     mapQuery: "3.0711332,101.4507461"
   },
   {
-    key: "pasaraya-nam-teck-300-0039",
-    code: "300-0039",
+    key: "pasaraya-nam-teck",
     name: "Pasar Raya Nam Teck",
     phoneRaw: "0338847313",
-    agent: "CASH",
     active: true,
     state: "Selangor",
     city: "Klang",
@@ -410,11 +346,9 @@ export const STOCKISTS_BASE: StockistBase[] = [
     mapQuery: "3.067765,101.4505894"
   },
   {
-    key: "satu-enam-lapan-lock-siew-moy-sdn-bhd-300-0040",
-    code: "300-0040",
+    key: "satu-enam-lapan-lock-siew-moy-sdn-bhd",
     name: "168 Lock Siew Moy- KSelangor",
     phoneRaw: "0125223843",
-    agent: "CASH",
     active: true,
     state: "Selangor",
     city: "Kuala Selangor",
@@ -423,11 +357,9 @@ export const STOCKISTS_BASE: StockistBase[] = [
     mapQuery: "3.3481391,101.2517374"
   },
   {
-    key: "lai-hin-enterprise-300-0041",
-    code: "300-0041",
+    key: "lai-hin-enterprise",
     name: "LAI HIN ENTERPRISE",
     phoneRaw: "0192704533",
-    agent: "CASH",
     active: true,
     state: "Selangor",
     city: "Kuala Selangor",
@@ -437,11 +369,9 @@ export const STOCKISTS_BASE: StockistBase[] = [
   },
 
   {
-    key: "leseng-enterprise-300-l001",
-    code: "300-L001",
+    key: "leseng-enterprise",
     name: "Leseng Enterprise",
     phoneRaw: "0123230428",
-    agent: "CASH",
     active: true,
     state: "Selangor",
     city: "Sekinchan",
@@ -451,10 +381,8 @@ export const STOCKISTS_BASE: StockistBase[] = [
   },
 
   {
-    key: "pasar-mini-yukee-300-0042",
-    code: "300-0042",
+    key: "pasar-mini-yukee",
     name: "Pasar Mini Yukee",
-    agent: "CASH",
     active: true,
     state: "Perak",
     city: "Ipoh",
@@ -463,11 +391,9 @@ export const STOCKISTS_BASE: StockistBase[] = [
     mapQuery: "4.5524959,101.1070524"
   },
   {
-    key: "farmers-fresh-meat-retail-shop-sdn-bhd-hq-300-0043",
-    code: "300-0043",
+    key: "farmers-fresh-meat-retail-shop-sdn-bhd-hq",
     name: "Farmers Fresh Meat Retail Shop Sdn Bhd | HQ | | Farmers Enterprise Sdn Bhd",
     phoneRaw: "0125185059",
-    agent: "CASH",
     active: true,
     state: "Perak",
     city: "Ipoh",
