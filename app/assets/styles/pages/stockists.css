@@ -91,6 +91,15 @@
   gap: 10px;
 }
 
+.stockists-tool-actions,
+.stockists-filter-fields {
+  display: contents;
+}
+
+.stockists-filter-toggle {
+  display: none;
+}
+
 .stockists-search,
 .stockists-select {
   width: 100%;
@@ -121,7 +130,8 @@
 }
 
 .stockists-clear,
-.stockists-nearby {
+.stockists-nearby,
+.stockists-filter-toggle {
   min-height: 42px;
   border: 1px solid var(--fdg-color-maroon);
   border-radius: var(--fdg-radius-pill);
@@ -391,7 +401,41 @@
   }
 
   .stockists-stats div {
-    padding: 8px;
+    grid-auto-flow: column;
+    justify-content: start;
+    align-items: baseline;
+    padding: 6px;
+  }
+
+  .stockists-stats strong {
+    font-size: 14px;
+  }
+
+  .stockists-stats span {
+    font-size: 10px;
+    letter-spacing: 0;
+  }
+
+  .stockists-tool-actions,
+  .stockists-filter-fields.is-open {
+    display: grid;
+    gap: 8px;
+  }
+
+  .stockists-tool-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stockists-tool-actions button {
+    padding-inline: 6px;
+  }
+
+  .stockists-filter-toggle {
+    display: block;
+  }
+
+  .stockists-filter-fields {
+    display: none;
   }
 
   .stockists-filters {

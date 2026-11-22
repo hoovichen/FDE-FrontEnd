@@ -10,6 +10,7 @@ const l = computed(() => (lang.value as LangCode) || 'en')
 const ui = computed(() => STOCKISTS_UI[l.value])
 
 const q = ref('')
+const filtersOpen = ref(false)
 
 const stateSel = ref('')
 const citySel = ref('')
@@ -43,6 +44,7 @@ function findNearby() {
     origin.value = null
     if (!navigator.geolocation) {
         locationStatus.value = 'unavailable'
+        filtersOpen.value = true
         return
     }
     stopLocation?.()
@@ -58,6 +60,7 @@ function findNearby() {
         if (settled) return
         stopLocation?.()
         locationStatus.value = status
+        filtersOpen.value = true
     }
 
     navigator.geolocation.getCurrentPosition(({ coords }) => {
@@ -117,33 +120,41 @@ useSeoMeta({
                     </div>
 
                     <div class="stockists-tools">
-                        <button class="stockists-nearby" type="button" data-portal-event="stockist_near_me"
-                            :disabled="locationStatus === 'pending'" @click="findNearby">
-                            {{ ui.nearMe }}
-                        </button>
+                        <div class="stockists-tool-actions">
+                            <button class="stockists-nearby" type="button" data-portal-event="stockist_near_me"
+                                :disabled="locationStatus === 'pending'" @click="findNearby">
+                                {{ ui.nearMe }}
+                            </button>
+                            <button class="stockists-filter-toggle" type="button" :aria-expanded="filtersOpen"
+                                aria-controls="stockists-filter-fields" @click="filtersOpen = !filtersOpen">
+                                {{ ui.filters }}
+                            </button>
+                        </div>
                         <p v-if="locationStatus !== 'idle'" class="stockists-hint stockists-location-status" role="status">
                             {{ ui.locationStatus[locationStatus] }}
                         </p>
-                        <input v-model="q" class="stockists-search" type="search" :placeholder="ui.searchPlaceholder" :aria-label="ui.searchPlaceholder"
-                            autocomplete="off" />
+                        <div id="stockists-filter-fields" class="stockists-filter-fields" :class="{ 'is-open': filtersOpen }">
+                            <input v-model="q" class="stockists-search" type="search" :placeholder="ui.searchPlaceholder" :aria-label="ui.searchPlaceholder"
+                                autocomplete="off" />
 
-                        <div class="stockists-filters">
-                            <select v-model="stateSel" class="stockists-select" :aria-label="ui.allStates">
-                                <option value="">{{ ui.allStates }}</option>
-                                <option v-for="s in stateOptions" :key="s" :value="s">{{ s }}</option>
-                            </select>
+                            <div class="stockists-filters">
+                                <select v-model="stateSel" class="stockists-select" :aria-label="ui.allStates">
+                                    <option value="">{{ ui.allStates }}</option>
+                                    <option v-for="s in stateOptions" :key="s" :value="s">{{ s }}</option>
+                                </select>
 
-                            <select v-model="citySel" class="stockists-select" :aria-label="ui.allCities">
-                                <option value="">{{ ui.allCities }}</option>
-                                <option v-for="c in cityOptions" :key="c" :value="c">{{ ui.cityName(c) }}</option>
-                            </select>
+                                <select v-model="citySel" class="stockists-select" :aria-label="ui.allCities">
+                                    <option value="">{{ ui.allCities }}</option>
+                                    <option v-for="c in cityOptions" :key="c" :value="c">{{ ui.cityName(c) }}</option>
+                                </select>
 
-                            <button class="stockists-clear" type="button" @click="clearFilters"
-                                v-if="q || stateSel || citySel || origin">
-                                {{ ui.clear }}
-                            </button>
+                                <button class="stockists-clear" type="button" @click="clearFilters"
+                                    v-if="q || stateSel || citySel || origin">
+                                    {{ ui.clear }}
+                                </button>
+                            </div>
+                            <span class="stockists-hint muted">{{ origin ? ui.nearest : ui.groupLabel }}</span>
                         </div>
-                        <span class="stockists-hint muted">{{ origin ? ui.nearest : ui.groupLabel }}</span>
                     </div>
                 </aside>
 
