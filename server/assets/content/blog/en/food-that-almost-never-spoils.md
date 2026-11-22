@@ -61,7 +61,7 @@ in different forms.
 
 - Salted fish, pickled vegetables → **Salt**
 - Pickles, vinegar-preserved foods → **Acidity**
-- Chili oil, oil-preserved garlic → **Oil as a barrier**
+- Chilli oil, oil-preserved garlic → **Oil as a barrier**
 - Dried meat, smoked foods → **Dehydration**
 - Vacuum packaging → **Removing oxygen**
 
@@ -164,7 +164,7 @@ matter more than most people realize.
 ## A realistic and safe guideline for sauces
 
 For oil-based sauces  
-(such as sambal, dried shrimp chili, ginger-garlic paste):
+(such as sambal, dried shrimp chilli, ginger-garlic paste):
 
 - **Unopened**: follow the printed expiration date  
 - **After opening**:

@@ -30,7 +30,7 @@ We want to keep
 At the beginning,  
 these sauces were only for our family.
 
-A jar of chili, a pot of garlic paste—  
+A jar of chilli, a pot of garlic paste—\
 just part of everyday cooking.
 
 Then neighbors, friends, and regular customers started asking:
@@ -66,7 +66,7 @@ Back then, online selling existed—but not like today.
 Now, with the right tools and stories,  
 local flavors have a chance to travel.
 
-Pantai Remis chili sauce is a good example.  
+Pantai Remis chilli sauce is a good example.\
 It started small,  
 yet found its way to tables across Malaysia.
 

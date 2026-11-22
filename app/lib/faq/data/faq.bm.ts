@@ -212,10 +212,10 @@ Proses persediaan dan permohonan sedang dijalankan.`,
     a: `Tahap kepedasan dinilai pada skala 0 hingga 5:
 
 Siri Sos Cili Fire Dragon:
-Merah – 1  
-Kuning – 4  
-Hijau – 3  
-Pink – 5  
+Penutup merah (kurang pedas) – 1
+Penutup hijau (sederhana pedas) – 3
+Penutup kuning (pedas) – 4
+Sos Cili Padi – 5
 
 Produk lain:
 Crispy Udang Cili – 3  
@@ -283,7 +283,7 @@ Sila rujuk label produk untuk maklumat pemakanan yang lebih terperinci.`,
     id: 'product.most.spicy',
     category: 'product',
     q: 'Produk mana yang paling pedas?',
-    a: `Varian Pink dalam Siri Sos Cili Fire Dragon mempunyai tahap kepedasan tertinggi (5/5).`,
+    a: `Sos Cili Padi mempunyai tahap kepedasan tertinggi (5/5).`,
     keywords: ['paling pedas', 'pink'],
   },
 
@@ -308,7 +308,7 @@ Varian Merah dalam Siri Sos Cili Fire Dragon adalah ringan (1/5).`,
     a: `• Sos Cili: sesuai dipadankan dengan makanan bergoreng, mi atau masakan tumis  
 • Crispy Udang Cili: sesuai untuk nasi putih, nasi goreng atau mi kering  
 • Sambal: ideal untuk char kuey teow dan masakan gaya Melayu  
-• Pes Halia Bawang Putih + Sos Cili Pink + limau: boleh dicampur untuk menghasilkan sos cili nasi ayam Hainan  
+• Pes Halia Bawang Putih + Sos Cili Padi + limau: boleh dicampur untuk menghasilkan sos cili nasi ayam Hainan
 
 Kami juga menggalakkan pelanggan mencuba kreativiti sendiri dalam penyediaan makanan.`,
     keywords: ['cara guna', 'padanan', 'nasi ayam Hainan'],

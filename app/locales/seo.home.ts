@@ -10,10 +10,10 @@ export interface HomeI18nText {
 
 export const HOME_TEXT: Record<LangCode, HomeI18nText> = {
   en: {
-    title: 'Fire Dragon Enterprise — Handmade Chili Sauces from Pantai Remis, Malaysia',
+    title: 'Fire Dragon Enterprise — Handmade Chilli Sauces from Pantai Remis, Malaysia',
     description:
-      'Small-batch, handmade chili sauces crafted in Pantai Remis, Perak. Explore our signature sauces, everyday cooking ideas, and brand stories.',
-    ogTitle: 'Handmade Chili Sauces from Pantai Remis',
+      'Small-batch, handmade chilli sauces crafted in Pantai Remis, Perak. Explore our signature sauces, everyday cooking ideas, and brand stories.',
+    ogTitle: 'Handmade Chilli Sauces from Pantai Remis',
     ogDescription:
       'Authentic Malaysian flavors, crafted in small batches — perfect for home cooking and gifting.'
   },

@@ -54,7 +54,7 @@ export const RECIPES_CONTENT: RecipeI18nMap = {
                 'Add okra and stir, keeping garlic on top to prevent burning',
                 'Cover with lid and cook over medium-low heat to steam the okra until tender',
                 'Uncover, add soy sauce, and mix well',
-                'Add two tablespoons of dried shrimp sambal (add chili if you prefer spicy)',
+                'Add two tablespoons of dried shrimp sambal (add chilli if you prefer spicy)',
                 'Stir well and serve hot'
             ]
         },

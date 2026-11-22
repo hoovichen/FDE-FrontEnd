@@ -289,17 +289,17 @@ Factory visits are welcome by appointment. Please refer to our Contact page for 
     q: 'How is the spiciness level categorized?',
     a: `Spiciness is rated on a scale of 0–5:
 
-Fire Dragon Chili Sauce Series:
-Red – 1  
-Yellow – 4  
-Green – 3  
-Pink – 5  
+Fire Dragon Chilli Sauce Series:
+Red cap (Mild) – 1
+Green cap (Medium) – 3
+Yellow cap (Hot) – 4
+Bird’s Eye Chilli Sauce – 5
 
 Other Products:
-Crispy Shrimp Chili – 3  
+Crispy Prawn Chilli – 3
 Sambal Shrimp Paste – 1  
 Ginger Garlic Paste – 0  
-Crispy Anchovy – 1`,
+Crispy Anchovy Chilli – 1`,
     keywords: ['spicy level', 'spiciest', 'mild'],
     featured: true,
   },
@@ -308,9 +308,9 @@ Crispy Anchovy – 1`,
     id: 'product.ingredients.msg',
     category: 'product',
     q: 'Do your products contain MSG or artificial coloring?',
-    a: `Selected products (such as Crispy Shrimp Chili and Crispy Anchovy) contain MSG.
+    a: `Selected products (such as Crispy Prawn Chilli and Crispy Anchovy Chilli) contain MSG.
 
-We do not use artificial coloring. The red color of our sauces comes naturally from chili peppers.`,
+We do not use artificial coloring. The red color of our sauces comes naturally from chilli peppers.`,
     keywords: ['MSG', 'artificial coloring'],
   },
 
@@ -328,9 +328,9 @@ Certain products contain higher levels of oil and salt. We recommend adjusting i
     id: 'product.sugar.content',
     category: 'product',
     q: 'Do your products contain sugar?',
-    a: `Certain products (such as Crispy Shrimp Chili and Crispy Anchovy) contain added sugar.
+    a: `Certain products (such as Crispy Prawn Chilli and Crispy Anchovy Chilli) contain added sugar.
 
-The main ingredient in the Fire Dragon Chili Sauce series is the natural sweetness of the auxiliary ingredients (fruits: winter melon, pumpkin, sweet potato).`,
+The main ingredient in the Fire Dragon Chilli Sauce series is the natural sweetness of the auxiliary ingredients (fruits: winter melon, pumpkin, sweet potato).`,
     keywords: ['sugar content', 'contains sugar'],
   },
 
@@ -338,7 +338,7 @@ The main ingredient in the Fire Dragon Chili Sauce series is the natural sweetne
     id: 'product.allergen.shrimp',
     category: 'product',
     q: 'Do your products contain shrimp or seafood allergens?',
-    a: `Some products contain shrimp, including Crispy Shrimp Chili and Sambal Shrimp Paste.
+    a: `Some products contain shrimp, including Crispy Prawn Chilli and Sambal Shrimp Paste.
 
 Customers with seafood allergies are advised to review the product label carefully before consumption.`,
     keywords: ['allergen', 'shrimp', 'seafood'],
@@ -350,8 +350,8 @@ Customers with seafood allergies are advised to review the product label careful
     q: 'What is the approximate calorie content?',
     a: `Calorie content varies by product.
 
-• Fire Dragon Chili Sauce Series: approximately 100–400 kcal per 100g  
-• Crispy Shrimp Chili, Sambal and similar products: approximately 200–800 kcal per 100g  
+• Fire Dragon Chilli Sauce Series: approximately 100–400 kcal per 100g
+• Crispy Prawn Chilli, Sambal and similar products: approximately 200–800 kcal per 100g
 
 Please refer to individual product labels for detailed information.`,
     keywords: ['calories', 'nutrition', 'kcal'],
@@ -361,8 +361,8 @@ Please refer to individual product labels for detailed information.`,
     id: 'product.most.spicy',
     category: 'product',
     q: 'Which product is the spiciest?',
-    a: `The Pink variant in the Fire Dragon Chili Sauce Series has the highest spiciness rating (5/5).`,
-    keywords: ['most spicy', 'pink chili'],
+    a: `Bird’s Eye Chilli Sauce has the highest spiciness rating (5/5).`,
+    keywords: ['most spicy', 'pink chilli'],
   },
 
   {
@@ -371,7 +371,7 @@ Please refer to individual product labels for detailed information.`,
     q: 'Which product is mild or non-spicy?',
     a: `Ginger Garlic Paste is rated 0/5 (non-spicy).
 
-The Red variant in the Fire Dragon Chili Sauce Series is mild (1/5).`,
+The Red variant in the Fire Dragon Chilli Sauce Series is mild (1/5).`,
     keywords: ['non spicy', 'mild'],
   },
 
@@ -383,10 +383,10 @@ The Red variant in the Fire Dragon Chili Sauce Series is mild (1/5).`,
     id: 'product-use.recommendation',
     category: 'product-use',
     q: 'How can Fire Dragon products be used?',
-    a: `• Chili Sauce: pairs well with fried foods, noodles, or stir-fry dishes  
-• Crispy Shrimp Chili: suitable for rice, fried rice, or dry noodles  
+    a: `• Chilli Sauce: pairs well with fried foods, noodles, or stir-fry dishes
+• Crispy Prawn Chilli: suitable for rice, fried rice, or dry noodles
 • Sambal: ideal for char kuey teow and Malay-style stir-fry dishes  
-• Ginger Garlic Paste + Pink Chili Sauce + lime juice: can be mixed to create a Hainanese chicken rice chili sauce  
+• Ginger Garlic Paste + Bird’s Eye Chilli Sauce + lime juice: can be mixed to create a Hainanese chicken rice chilli sauce
 
 We also encourage customers to explore their own creative culinary applications.`,
     keywords: ['how to use', 'pairing', 'Hainanese chicken rice'],

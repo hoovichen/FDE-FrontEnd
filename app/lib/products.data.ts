@@ -43,9 +43,9 @@ export const PRODUCTS_BASE: ProductBase[] = [
     url2: 'https://www.lazada.com.my/products/fgds-pantai-remis-chilli-sauce-i4773014319-s26912325715.html',
     gallery: ['/images/products/greencap.webp'],
     specs: {
-      ingredients: 'Dried chili, garlic, sugar, salt, modified starch, vinegar, permitted preservative',
+      ingredients: 'Dried chilli, garlic, sugar, salt, modified starch, vinegar, permitted preservative',
       weight: '340g',
-      allergenInformation: 'No common allergens known. Individuals sensitive to chili should consume with caution.',
+      allergenInformation: 'No common allergens known. Individuals sensitive to chilli should consume with caution.',
       packagingType: 'Glass Bottle',
       packSize: '1.00KG',
       specialtyDiet: 'No animal fat and no artificial colouring',
@@ -61,9 +61,9 @@ export const PRODUCTS_BASE: ProductBase[] = [
     url: 'https://shopee.com.my/FGD\'s-Pantai-Remis-Chilli-Sauce-%E7%81%AB%E9%BE%8D%E8%BE%A3%E6%A4%92%E9%85%B1-%E4%B8%89%E7%A7%8D%E8%BE%A3%E5%BA%A6%E5%8F%AF%E9%80%89-Sos-Chilli-i.1708308739.56054449110',
     url2: 'https://www.lazada.com.my/products/fgds-pantai-remis-chilli-sauce-i4773014319-s26906175539.html',
     specs: {
-      ingredients: 'Dried chili, garlic, sugar, salt, modified starch, vinegar, permitted preservative',
+      ingredients: 'Dried chilli, garlic, sugar, salt, modified starch, vinegar, permitted preservative',
       weight: '340g',
-      allergenInformation: 'No common allergens known. Individuals sensitive to chili should consume with caution.',
+      allergenInformation: 'No common allergens known. Individuals sensitive to chilli should consume with caution.',
       packagingType: 'Glass Bottle',
       packSize: '1.00KG',
       specialtyDiet: 'No animal fat and no artificial colouring',
@@ -79,9 +79,9 @@ export const PRODUCTS_BASE: ProductBase[] = [
     url: 'https://shopee.com.my/FGD\'s-Pantai-Remis-Chilli-Sauce-%E7%81%AB%E9%BE%8D%E8%BE%A3%E6%A4%92%E9%85%B1-%E4%B8%89%E7%A7%8D%E8%BE%A3%E5%BA%A6%E5%8F%AF%E9%80%89-Sos-Chilli-i.1708308739.56054449110',
     url2: 'https://www.lazada.com.my/products/fgds-pantai-remis-chilli-sauce-i4773014319-s26912325714.html',
     specs: {
-      ingredients: 'Dried chili, garlic, sugar, salt, modified starch, vinegar, permitted preservative',
+      ingredients: 'Dried chilli, garlic, sugar, salt, modified starch, vinegar, permitted preservative',
       weight: '340g',
-      allergenInformation: 'No common allergens known. Individuals sensitive to chili should consume with caution.',
+      allergenInformation: 'No common allergens known. Individuals sensitive to chilli should consume with caution.',
       packagingType: 'Glass Bottle',
       packSize: '1.00KG',
       specialtyDiet: 'No animal fat and no artificial colouring',
@@ -100,7 +100,7 @@ export const PRODUCTS_BASE: ProductBase[] = [
     specs: {
       ingredients: 'Chilli padi, garlic, salt, sugar, vinegar, preservative',
       weight: '340g',
-      allergenInformation: 'No common allergens known. Individuals sensitive to chili should consume with caution.',
+      allergenInformation: 'No common allergens known. Individuals sensitive to chilli should consume with caution.',
       packagingType: 'Glass Bottle',
       packSize: '1.00KG',
       specialtyDiet: 'No animal fat and no artificial colouring',
@@ -136,7 +136,7 @@ export const PRODUCTS_BASE: ProductBase[] = [
     featuredHome: true,
     featuredOrder: 4,
     specs: {
-      ingredients: 'Onion, garlic, lemongrass, chili, dried shrimp, salt, sugar, preservatives',
+      ingredients: 'Onion, garlic, lemongrass, chilli, dried shrimp, salt, sugar, preservatives',
       weight: '300g',
       allergenInformation: 'Contains crustaceans and fish, and products derived from them.',
       packagingType: 'Glass Jar',
@@ -155,7 +155,7 @@ export const PRODUCTS_BASE: ProductBase[] = [
     featuredHome: true,
     featuredOrder: 3,
     specs: {
-      ingredients: 'Palm oil, chili, shallot, anchovy, sugar, pepper, Sichuan pepper, monosodium glutamate',
+      ingredients: 'Palm oil, chilli, shallot, anchovy, sugar, pepper, Sichuan pepper, monosodium glutamate',
       weight: '190g',
       allergenInformation: 'Contains crustaceans and fish, and products derived from them.',
       packagingType: 'Glass Jar',
@@ -175,7 +175,7 @@ export const PRODUCTS_BASE: ProductBase[] = [
     featuredHome: true,
     featuredOrder: 1,
     specs: {
-      ingredients: 'Palm oil, chili, shallot, garlic, dried shrimp, sugar, salt, monosodium glutamate, pepper',
+      ingredients: 'Palm oil, chilli, shallot, garlic, dried shrimp, sugar, salt, monosodium glutamate, pepper',
       weight: '150g approximately',
       allergenInformation: 'Contains crustaceans and fish, and products derived from them.',
       packagingType: 'Glass Jar',

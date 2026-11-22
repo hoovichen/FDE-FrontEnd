@@ -1,6 +1,6 @@
 ---
-title: "Flavor Chili Sauce Series | Red Cap Chilli Sauce: When “Not Spicy” Became a Design Challenge"
-summary: After defining both the high-heat and balanced-eating routes, we faced a seemingly contradictory request — a chili sauce that is almost not spicy, yet still preserves the layered character of a traditional chili sauce.
+title: "Flavor Chilli Sauce Series | Red Cap Chilli Sauce: When “Not Spicy” Became a Design Challenge"
+summary: After defining both the high-heat and balanced-eating routes, we faced a seemingly contradictory request — a chilli sauce that is almost not spicy, yet still preserves the layered character of a traditional chilli sauce.
 date: 2026-02-13
 slug: red-cap-firedragon
 tags:
@@ -11,29 +11,29 @@ tags:
 cover: /images/blog/red-cap-firedragon/cover-en.png
 ---
 
-> This is the third article in the FireDragon “Flavor Chili Sauce Series.”  
+> This is the third article in the FireDragon “Flavor Chilli Sauce Series.”\
 > After the Green Cap and Yellow Cap directions became clear, we began tackling a more difficult question:  
-> **How do you design a chili sauce that is almost not spicy, yet still keeps the layered identity of a real chili sauce?**
+> **How do you design a chilli sauce that is almost not spicy, yet still keeps the layered identity of a real chilli sauce?**
 
 ---
 
-## Background | When People Who “Don’t Really Eat Spicy” Still Want Chili Sauce
+## Background | When People Who “Don’t Really Eat Spicy” Still Want Chilli Sauce
 
 After launching Green Cap and Yellow Cap, we began receiving interesting feedback:
 
 > “Do you have something mildly spicy?”  
-> “I don’t really eat spicy food, but I want a bit of chili sauce flavor.”  
+> “I don’t really eat spicy food, but I want a bit of chilli sauce flavor.”\
 > “Can dip, but don’t want to feel heaty.”
 
 This demand has always existed.
 
 Some people simply cannot tolerate spice.  
 Some avoid high heat for health reasons.  
-Others just want chili sauce on the table — without it becoming overwhelming.
+Others just want chilli sauce on the table — without it becoming overwhelming.
 
 At first glance, this sounds easier than making something spicier.
 
-Just reduce the chili, right?
+Just reduce the chilli, right?
 
 But when we actually tested it, we discovered:
 
@@ -41,7 +41,7 @@ But when we actually tested it, we discovered:
 
 ---
 
-## Why Is a “Not Spicy” Chili Sauce So Difficult?
+## Why Is a “Not Spicy” Chilli Sauce So Difficult?
 
 With Green Cap and Yellow Cap,  
 we were working on balancing heat.
@@ -50,14 +50,14 @@ This time, we faced a different question:
 
 > How do we let heat appear — but not linger?
 
-From previous experimentation, we already understood the relationship between supporting ingredients and chili heat.
+From previous experimentation, we already understood the relationship between supporting ingredients and chilli heat.
 
 Sweet potato, pumpkin, papaya —  
 all contain structured fiber.
 
 We noticed something very clearly:
 
-> Capsaicin from chili easily attaches to fiber structures.
+> Capsaicin from chilli easily attaches to fiber structures.
 
 In high-heat designs, this is actually beneficial —  
 it prolongs the heat and strengthens the aftertaste.
@@ -90,8 +90,8 @@ this visual heaviness felt mismatched.
 
 We realized:
 
-If we wanted to design an almost-not-spicy chili sauce,  
-we could not simply reduce chili levels,  
+If we wanted to design an almost-not-spicy chilli sauce,\
+we could not simply reduce chilli levels,\
 nor could we reuse fiber-heavy logic.
 
 ---
@@ -236,7 +236,7 @@ Red Cap is perhaps the most misunderstood route.
 
 Spice lovers may find it too mild.
 
-But we believe chili sauce does not have to be defined only by heat.
+But we believe chilli sauce does not have to be defined only by heat.
 
 If Green Cap represents balanced eating,  
 and Yellow Cap represents bold heat —
@@ -244,7 +244,7 @@ and Yellow Cap represents bold heat —
 Red Cap represents another possibility:
 
 > When heat steps back,  
-> can chili sauce still stand?
+> can chilli sauce still stand?
 
 Our answer is yes.
 
@@ -253,7 +253,7 @@ Our answer is yes.
 ## Who Is Red Cap For?
 
 - Those who don’t usually eat spicy food  
-- Those who want chili flavor without long heat  
+- Those who want chilli flavor without long heat\
 - Families with mixed spice tolerance  
 - Anyone who wants layered flavor without strong stimulation  
 

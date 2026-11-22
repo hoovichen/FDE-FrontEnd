@@ -8,9 +8,9 @@ export interface ProductsPageI18n {
 
 export const PRODUCTS_PAGE_TEXT: Record<LangCode, ProductsPageI18n> = {
   en: {
-    title: 'Products — Handmade Chili Sauces from Pantai Remis',
+    title: 'Products — Handmade Chilli Sauces from Pantai Remis',
     description:
-      'Browse our signature chili sauces and condiments handmade in Pantai Remis, Malaysia: from mild to extra hot, including sambal, garlic paste and more.'
+      'Browse our signature chilli sauces and condiments handmade in Pantai Remis, Malaysia: from mild to extra hot, including sambal, garlic paste and more.'
   },
   zh: {
     title: '产品一览 — 班台手作辣椒酱',

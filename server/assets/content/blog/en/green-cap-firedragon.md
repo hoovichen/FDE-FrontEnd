@@ -11,7 +11,7 @@ tags:
 cover: /images/blog/green-cap-firedragon/cover-en.png
 ---
 
-> This is the first article in the Fire Dragon “Flavoured Chili Sauce Series.”  
+> This is the first article in the Fire Dragon “Flavoured Chilli Sauce Series.”\
 > It explains how **Green Cap Fire Dragon** was born, how we understand flavour, and why it became our internal baseline.
 >  
 > If you’ve ever stood in front of three different cap colours wondering which to choose — this one is for you.
@@ -32,10 +32,10 @@ Yet internally, we’ve always regarded Green Cap as our most fundamental — an
 Because it wasn’t created to segment the market.
 
 It was the result of a turning point —  
-when we moved away from traditional garlic chili sauce  
+when we moved away from traditional garlic chilli sauce\
 and began asking:
 
-> Why can some chili sauces be eaten continuously, while others become tiring after a few bites?
+> Why can some chilli sauces be eaten continuously, while others become tiring after a few bites?
 
 That question led to Green Cap.
 
@@ -43,9 +43,9 @@ That question led to Green Cap.
 
 ## 2. The Real Problem Wasn’t Taste — It Was Longevity
 
-In the early days, we made classic garlic chili sauce:
+In the early days, we made classic garlic chilli sauce:
 
-**Chili, garlic, oil, water, seasoning — thickened with starch slurry.**
+**Chilli, garlic, oil, water, seasoning — thickened with starch slurry.**
 
 At small scale, it worked well.
 
@@ -188,7 +188,7 @@ And that makes Green Cap:
 
 Not dramatic — but sustainable.
 
-It’s still a chili sauce.
+It’s still a chilli sauce.
 
 Not a health product.
 
@@ -261,7 +261,7 @@ Green Cap exists not because it shouts.
 But because after many experiments —  
 it remained stable.
 
-It represents the first real departure from traditional garlic chili sauce.
+It represents the first real departure from traditional garlic chilli sauce.
 
 If you want to understand Fire Dragon from its foundation —  
 start here.

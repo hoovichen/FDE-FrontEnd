@@ -67,7 +67,7 @@ export const HOME_REDESIGN_TEXT: Record<LangCode, {
     hero: {
       heading: 'A local brand with a passion for real taste',
       body: 'Bringing hometown flavours to every Malaysian table, from Pantai Remis.',
-      alt: 'Fire Dragon Pantai Remis chili sauces and crispy chili range',
+      alt: 'Fire Dragon Pantai Remis chilli sauces and crispy chilli range',
       stockists: 'Where to buy',
       wholesale: 'Wholesale enquiry',
     },

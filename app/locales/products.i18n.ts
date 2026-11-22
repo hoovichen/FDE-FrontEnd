@@ -32,9 +32,9 @@ export interface ProductI18n {
 export const PRODUCTS_I18N: Record<LangCode, Record<string, ProductI18n>> = {
   en: {
     'green-cap': {
-      name: 'Pantai Remis Chili Sauce – Mild',
-      summary: 'Mildly spicy with a balanced flavor and signature aroma.',
-      description: 'Taste an authentic local specialty from Pantai Remis. Crafted from a 15-year family recipe with zero artificial coloring, this freshly made chili sauce comes in three heat levels. The green lid is balanced with a medium kick for everyday meals.',
+      name: 'Pantai Remis Chilli Garlic Sauce – Medium',
+      summary: 'Medium heat with a balanced flavor and signature aroma.',
+      description: 'Taste an authentic local specialty from Pantai Remis. Crafted from a 15-year family recipe with zero artificial coloring, this freshly made chilli sauce comes in three heat levels. The green lid is balanced with a medium kick for everyday meals.',
       highlights: [
         'A true Malaysian classic crafted from a 15-year family recipe',
         'Authentic local specialty from Pantai Remis, Malaysia',
@@ -43,9 +43,9 @@ export const PRODUCTS_I18N: Record<LangCode, Record<string, ProductI18n>> = {
       ]
     },
     'red-cap': {
-      name: 'Pantai Remis Chili Sauce – Original',
+      name: 'Pantai Remis Chilli Garlic Sauce – Mild',
       summary: 'Garlic infused with mild heat — perfect for everyday meals.',
-      description: 'Taste an authentic local specialty from Pantai Remis. Crafted from a 15-year family recipe with zero artificial coloring, this freshly made chili sauce delivers a familiar garlic aroma and mild heat.',
+      description: 'Taste an authentic local specialty from Pantai Remis. Crafted from a 15-year family recipe with zero artificial coloring, this freshly made chilli sauce delivers a familiar garlic aroma and mild heat.',
       highlights: [
         'A true Malaysian classic crafted from a 15-year family recipe',
         'Authentic local specialty from Pantai Remis, Malaysia',
@@ -54,9 +54,9 @@ export const PRODUCTS_I18N: Record<LangCode, Record<string, ProductI18n>> = {
       ]
     },
     'yellow-cap': {
-      name: 'Pantai Remis Chili Sauce – Hot',
+      name: 'Pantai Remis Chilli Garlic Sauce – Hot',
       summary: 'Intense garlic with extra fiery heat.',
-      description: 'Taste an authentic local specialty from Pantai Remis. Crafted from a 15-year family recipe with zero artificial coloring, this freshly made chili sauce is made for meals that need a stronger garlic punch and extra fiery heat.',
+      description: 'Taste an authentic local specialty from Pantai Remis. Crafted from a 15-year family recipe with zero artificial coloring, this freshly made chilli sauce is made for meals that need a stronger garlic punch and extra fiery heat.',
       highlights: [
         'A true Malaysian classic crafted from a 15-year family recipe',
         'Authentic local specialty from Pantai Remis, Malaysia',
@@ -65,9 +65,9 @@ export const PRODUCTS_I18N: Record<LangCode, Record<string, ProductI18n>> = {
       ]
     },
     'sky-pepper': {
-      name: 'FDG\'s Bird\'s Eye Chilli Sauce - Extra Hot',
+      name: 'Bird’s Eye Chilli Sauce',
       summary: 'Fresh bird’s eye chilli with a fiery kick and layered aroma.',
-      description: 'Ignite your tastebuds with FDG’s Bird’s Eye Chilli Sauce. Made from freshly picked sky peppers, garlic and spices, this sauce packs a fiery kick with a smooth, multi-layered aroma. Crafted with natural ingredients and no artificial coloring.',
+      description: 'Ignite your tastebuds with Bird’s Eye Chilli Sauce. Made from freshly picked sky peppers, garlic and spices, this sauce packs a fiery kick with a smooth, multi-layered aroma. Crafted with natural ingredients and no artificial coloring.',
       highlights: [
         'Made from freshly picked sky pepper chillies',
         'Slow-cooked with garlic and spices for deep aroma',
@@ -76,9 +76,9 @@ export const PRODUCTS_I18N: Record<LangCode, Record<string, ProductI18n>> = {
       ]
     },
     'ginger-garlic': {
-      name: 'FDG\'s Ginger Garlic Paste',
+      name: 'Ginger Garlic Paste',
       summary: 'A smooth blend of fresh ginger and garlic — warm, aromatic, and mildly spicy.',
-      description: 'Say goodbye to chopping. FDG’s Ginger Garlic Paste combines fresh ginger and garlic in a balanced ratio, helping you release aromatic sizzle and deep flavor into stir-fries, steamed seafood, chicken rice and hotpot bases.',
+      description: 'Say goodbye to chopping. Ginger Garlic Paste combines fresh ginger and garlic in a balanced ratio, helping you release aromatic sizzle and deep flavor into stir-fries, steamed seafood, chicken rice and hotpot bases.',
       highlights: [
         'Perfect harmony of fresh ginger and garlic',
         'Ready to use with no chopping needed',
@@ -92,7 +92,7 @@ export const PRODUCTS_I18N: Record<LangCode, Record<string, ProductI18n>> = {
       ]
     },
     'sambal-shrimp': {
-      name: 'FDG\'s Sambal Shrimp Paste',
+      name: 'Sambal Shrimp Paste',
       summary: 'Authentic sambal with real dried shrimp — moderately spicy and full of umami.',
       description: 'An absolute Malaysian pantry staple. FDG’s sambal is handcrafted with no artificial coloring. This versatile, non-spicy multi-use paste instantly boosts dishes with rich umami sweetness and a fragrant hint of lemongrass.',
       highlights: [
@@ -108,7 +108,7 @@ export const PRODUCTS_I18N: Record<LangCode, Record<string, ProductI18n>> = {
       ]
     },
     'cripy-anchovy': {
-      name: 'FDG\'s Crispy Anchovy Chilli',
+      name: 'Crispy Anchovy Chilli',
       summary: 'Made with freshly fried anchovies and spicy sambal — crunchy and addictive.',
       description: 'Made from premium fresh anchovies, this chilli condiment offers a clean, ultra-crunchy bite without fishy aftertaste. Packed with calcium and protein, it is preservative-free and works as a topping, stir-fry booster or crunchy snack.',
       highlights: [
@@ -124,9 +124,9 @@ export const PRODUCTS_I18N: Record<LangCode, Record<string, ProductI18n>> = {
       ]
     },
     'cripy-prawn': {
-      name: 'FDG\'s Crispy Prawn Chilli',
+      name: 'Crispy Prawn Chilli',
       summary: 'Crispy dried shrimp coated with flavorful sambal — perfect with rice or noodles.',
-      description: 'Taste a Malaysian classic crafted from a 15-year family recipe. FDG’s Crispy Prawn Chilli is loaded with over 90% premium dried shrimp, offering an ultra-crispy, less oily punch of pure umami.',
+      description: 'Taste a Malaysian classic crafted from a 15-year family recipe. Crispy Prawn Chilli is loaded with over 90% premium dried shrimp, offering an ultra-crispy, less oily punch of pure umami.',
       highlights: [
         'A Malaysian classic made from a 15-year family recipe',
         'Over 90% loaded with premium dried shrimp',
@@ -142,14 +142,14 @@ export const PRODUCTS_I18N: Record<LangCode, Record<string, ProductI18n>> = {
 
   zh: {
     'green-cap': {
-      name: '火龍辣椒酱 · 青盖',
-      summary: '辣度平衡，标志性香气。',
-      description: '源自霹雳班台的地方特色，传承15年家传秘方，新鲜制作、无人工色素。青盖为黄金比例与恰到好处的辣度，适合日常餐桌搭配。',
+      name: '火龍辣椒酱 · 绿盖',
+      summary: '中辣，风味平衡，带有标志性香气。',
+      description: '源自霹雳班台的地方特色，传承15年家传秘方，新鲜制作、无人工色素。绿盖为黄金比例与恰到好处的辣度，适合日常餐桌搭配。',
       highlights: [
         '15 年家传秘方，马来西亚经典风味',
         '源自霹雳班台地方特色',
         '无人工色素，新鲜制作',
-        '青盖：黄金比例，恰到好处的辣'
+        '绿盖：黄金比例，恰到好处的辣'
       ]
     },
     'red-cap': {
@@ -165,13 +165,13 @@ export const PRODUCTS_I18N: Record<LangCode, Record<string, ProductI18n>> = {
     },
     'yellow-cap': {
       name: '火龍辣椒酱 · 黄盖',
-      summary: '浓郁大蒜，特辣加倍。',
+      summary: '浓郁蒜香，辣度强劲。',
       description: '源自霹雳班台的地方特色，传承15年家传秘方，新鲜制作、无人工色素。黄盖以浓郁蒜香与更强辣度为特色，适合喜欢重口味辣感的料理。',
       highlights: [
         '15 年家传秘方，马来西亚经典风味',
         '源自霹雳班台地方特色',
         '无人工色素，新鲜制作',
-        '黄盖：浓郁大蒜，特辣加倍'
+        '黄盖：浓郁蒜香，辣度强劲'
       ]
     },
     'sky-pepper': {
@@ -253,11 +253,11 @@ export const PRODUCTS_I18N: Record<LangCode, Record<string, ProductI18n>> = {
   bm: {
     'green-cap': {
       name: 'Sos Cili Pantai Remis – Hijau',
-      summary: 'Kepedasan ringan dengan rasa seimbang dan aroma tersendiri.'
+      summary: 'Kepedasan sederhana dengan rasa seimbang dan aroma tersendiri.'
     },
     'red-cap': {
       name: 'Sos Cili Pantai Remis – Merah',
-      summary: 'Rasa bawang putih yang kaya dan kepedasan sederhana — sesuai untuk hidangan harian.'
+      summary: 'Rasa bawang putih yang kaya dan kepedasan ringan — sesuai untuk hidangan harian.'
     },
     'yellow-cap': {
       name: 'Sos Cili Pantai Remis – Kuning',
@@ -280,7 +280,7 @@ export const PRODUCTS_I18N: Record<LangCode, Record<string, ProductI18n>> = {
       summary: 'Ikan bilis goreng rangup dengan sambal pedas — rangup dan menyelerakan.'
     },
     'cripy-prawn': {
-      name: 'Undang Kering Rangup Chili',
+      name: 'Udang Kering Rangup Cili',
       summary: 'Udang kering rangup disalut sambal berperisa — sesuai dimakan dengan nasi atau mi.'
     },
   }

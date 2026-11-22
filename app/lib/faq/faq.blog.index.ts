@@ -11,11 +11,11 @@ export const BLOG_INDEX: BlogIndex[] = [
   {
     slug: 'green-cap-firedragon',
     title: {
-      zh: '青盖火龙辣椒酱：风味思路的起点',
+      zh: '绿盖火龙辣椒酱：风味思路的起点',
       en: 'Green Cap: The Starting Point of Our Flavor Design',
       bm: 'Green Cap: Permulaan Reka Bentuk Perisa Kami',
     },
-    triggers: ['青盖','green cap','风味','brand','story','sauce'],
+    triggers: ['绿盖','青盖','green cap','风味','brand','story','sauce'],
     relatedProducts: ['green-cap'],
   },
   {
@@ -26,7 +26,7 @@ export const BLOG_INDEX: BlogIndex[] = [
       bm: 'Yellow Cap: Keseimbangan Selain Pedas',
     },
     triggers: ['黄盖','yellow cap','辣度','balance','garlic'],
-    relatedProducts: ['extra-hot'],
+    relatedProducts: ['yellow-cap'],
   },
   {
     slug: 'red-cap-firedragon',
@@ -36,6 +36,6 @@ export const BLOG_INDEX: BlogIndex[] = [
       bm: 'Red Cap: Perisa Berlapis Tanpa Pedas',
     },
     triggers: ['红盖','red cap','不辣','mild','tak pedas'],
-    relatedProducts: ['garlic-sauce'],
+    relatedProducts: ['red-cap'],
   },
 ]
