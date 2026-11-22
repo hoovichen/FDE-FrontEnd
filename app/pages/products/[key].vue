@@ -4,7 +4,7 @@ import { useProductDetail } from '~/composables/useProducts'
 import { SEO_BASE } from '~/lib/seo.base'
 import { useLanguage } from '~/composables/useLanguage'
 import type { LangCode } from '~/lib/products.data'
-import { PRODUCT_STORAGE_TEXT } from '~/locales/products.i18n'
+import { PRODUCT_SHELF_LIFE_TEXT, PRODUCT_STORAGE_TEXT } from '~/locales/products.i18n'
 import { wholesaleWhatsAppUrl } from '~/lib/wholesale.whatsapp'
 import { PRODUCTS_UI_TEXT } from '~/locales/products.ui'
 import { getReviewsForProduct } from '~/lib/reviews.data'
@@ -58,8 +58,6 @@ onBeforeUnmount(() => { document.documentElement.style.overflow = '' })
 
 const close = () => router.push('/products')
 
-// 为 B2B 友好：不暴露店铺名，只显示“官方零售合作伙伴”
-const showPartnerNote = computed(() => true) // 如需开关可用环境变量控制
 const labels = computed(() => {
   if (l.value === 'zh') {
     return {
@@ -116,12 +114,16 @@ const storageText = computed(() => {
   const storage = detail.value?.specs?.storage
   return storage ? PRODUCT_STORAGE_TEXT[l.value][storage] : undefined
 })
+const shelfLifeText = computed(() => {
+  const shelfLife = detail.value?.specs?.shelfLife
+  return shelfLife ? PRODUCT_SHELF_LIFE_TEXT[l.value][shelfLife] : undefined
+})
 const primarySpecs = computed(() => {
   const d = detail.value
   if (!d) return []
   return [
     d.specs?.weight ? { label: labels.value.weight, value: d.specs.weight } : null,
-    d.specs?.shelfLife ? { label: labels.value.shelfLife, value: d.specs.shelfLife } : null,
+    shelfLifeText.value ? { label: labels.value.shelfLife, value: shelfLifeText.value } : null,
     storageText.value ? { label: labels.value.storage, value: storageText.value } : null
   ].filter(Boolean) as Array<{ label: string; value: string }>
 })
@@ -131,7 +133,7 @@ const specRows = computed(() => {
   return [
     { label: labels.value.weight, value: specs.weight },
     { label: labels.value.storage, value: storageText.value },
-    { label: labels.value.shelfLife, value: specs.shelfLife },
+    { label: labels.value.shelfLife, value: shelfLifeText.value },
     { label: labels.value.origin, value: specs.origin },
     { label: labels.value.ingredients, value: specs.ingredients },
     { label: labels.value.allergen, value: specs.allergenInformation },
@@ -171,18 +173,18 @@ const reviewPreview = computed(() => getReviewsForProduct(key, l.value)[0])
             </div>
 
             <div class="pdetail-actions">
-              <a v-if="detail.url" class="btn-primary" :href="detail.url" target="_blank" rel="noopener nofollow">
+              <a v-if="detail.url" class="pdetail-market" :href="detail.url" target="_blank" rel="noopener nofollow">
                 {{ ui.cta?.onShopee }}
               </a>
-              <a v-if="detail.url2" class="btn-primary-2" :href="detail.url2" target="_blank" rel="noopener nofollow">
+              <a v-if="detail.url2" class="pdetail-market" :href="detail.url2" target="_blank" rel="noopener nofollow">
                 {{ ui.cta?.onLazada }}
               </a>
-              <a class="btn-primary" :href="wholesaleWhatsAppUrl(l, detail.name)" target="_blank" rel="noopener">
+              <a class="pdetail-wholesale" aria-describedby="pdetail-wholesale-hint" :href="wholesaleWhatsAppUrl(l, detail.name)" target="_blank" rel="noopener">
                 {{ ui.cta?.wholesale }}
               </a>
             </div>
-            <p v-if="showPartnerNote" class="pdetail-note">
-              {{ ui.cta?.soldViaPartners }}
+            <p id="pdetail-wholesale-hint" class="pdetail-note">
+              {{ ui.cta?.wholesaleHint }}
             </p>
 
             <section v-if="primaryHighlights.length" class="pdetail-priority">

@@ -27,7 +27,8 @@ const hero = computed(() => HOME_REDESIGN_TEXT[lang.value].hero)
     <div class="home-hero-editorial__copy">
       <p class="home-hero-editorial__signature" lang="en">FDG HOT SAUCE &amp; PASTE</p>
       <h1 id="home-hero-title" class="home-hero-editorial__title">
-        {{ hero.heading }}
+        <template v-if="lang === 'zh'"><span v-for="phrase in hero.heading.split('\n')" :key="phrase" class="home-hero-editorial__phrase">{{ phrase }}</span></template>
+        <template v-else>{{ hero.heading }}</template>
       </h1>
       <p class="home-hero-editorial__text">
         {{ hero.body }}

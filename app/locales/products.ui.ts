@@ -14,7 +14,7 @@ export interface ProductsUiText {
     onLazada: string
     wholesale: string
     backToList: string
-    soldViaPartners: string   // 给 B2B 的措辞
+    wholesaleHint: string
   }
   oldPackage?: string
 }
@@ -34,7 +34,7 @@ export const PRODUCTS_UI_TEXT: Record<LangCode, ProductsUiText> = {
       onLazada: 'Buy on Lazada',
       wholesale: 'Wholesale enquiries',
       backToList: 'Back to products',
-      soldViaPartners: 'Available via official retail partners'
+      wholesaleHint: 'For retailers / bulk orders'
     },
     oldPackage: 'Old Packaging'
   },
@@ -52,7 +52,7 @@ export const PRODUCTS_UI_TEXT: Record<LangCode, ProductsUiText> = {
       onLazada: '在 Lazada 购买',
       wholesale: '批发询价',
       backToList: '返回产品列表',
-      soldViaPartners: '由官方零售合作伙伴提供'
+      wholesaleHint: '店家 / 批量采购'
     },
     oldPackage: '旧包装'
   },
@@ -70,7 +70,7 @@ export const PRODUCTS_UI_TEXT: Record<LangCode, ProductsUiText> = {
       onLazada: 'Beli di Lazada',
       wholesale: 'Pertanyaan borong',
       backToList: 'Kembali ke produk',
-      soldViaPartners: 'Dijual melalui rakan runcit rasmi',
+      wholesaleHint: 'Untuk peruncit / pembelian pukal',
     },
     oldPackage: 'Bungkusan Lama'
   }

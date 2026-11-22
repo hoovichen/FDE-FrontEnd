@@ -1,4 +1,10 @@
-import type { LangCode, ProductStorage } from '~/lib/products.data'
+import type { LangCode, ProductShelfLife, ProductStorage } from '~/lib/products.data'
+
+export const PRODUCT_SHELF_LIFE_TEXT: Record<LangCode, Record<ProductShelfLife, string>> = {
+  zh: { 'bottle-18m': '18 个月（以瓶身标签为准）', 'package-18m': '18 个月（以包装标签为准）' },
+  en: { 'bottle-18m': '18 months (refer to bottle label)', 'package-18m': '18 months (refer to package label)' },
+  bm: { 'bottle-18m': '18 bulan (rujuk label botol)', 'package-18m': '18 bulan (rujuk label bungkusan)' }
+}
 
 export const PRODUCT_STORAGE_TEXT: Record<LangCode, Record<ProductStorage, string>> = {
   en: {

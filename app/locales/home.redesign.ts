@@ -72,7 +72,7 @@ export const HOME_REDESIGN_TEXT: Record<LangCode, {
       wholesale: 'Wholesale enquiry',
     },
     featured: {
-      title: 'Featured Product',
+      title: 'Featured Products',
     },
     quote: {
       text: 'Discover our signature Malaysian chilli sauces and homemade specialities. Crafted with authentic flavours to bring the true taste of home to your table.',
@@ -118,7 +118,7 @@ export const HOME_REDESIGN_TEXT: Record<LangCode, {
       openMenu: '打开菜单',
     },
     hero: {
-      heading: '一个坚持真实风味的本地品牌',
+      heading: '一个坚持\n真实风味的\n本地品牌',
       body: '把家乡风味带上每一张马来西亚餐桌。',
       alt: '火龙企业 Pantai Remis 甘文阁辣椒酱与香脆辣椒系列',
       stockists: '哪里买',
@@ -178,7 +178,7 @@ export const HOME_REDESIGN_TEXT: Record<LangCode, {
       wholesale: 'Pertanyaan borong',
     },
     featured: {
-      title: 'Produk Pilihan',
+      title: 'Koleksi Produk Pilihan',
     },
     quote: {
       text: 'Kenali sos cili Malaysia dan kepakaran buatan rumah kami. Dihasilkan dengan rasa autentik untuk membawa cita rasa rumah ke meja anda.',

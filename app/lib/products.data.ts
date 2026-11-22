@@ -1,6 +1,7 @@
 // 三语类型（与你现有保持一致）
 export type LangCode = 'zh' | 'en' | 'bm'
 
+export type ProductShelfLife = 'bottle-18m' | 'package-18m'
 export type ProductStorage = 'chilled' | 'room-temperature'
 
 /** 不可翻译的基础字段 */
@@ -27,7 +28,7 @@ export interface ProductBase {
     packSize?: string
     specialtyDiet?: string
     storage?: ProductStorage
-    shelfLife?: string
+    shelfLife?: ProductShelfLife
     origin?: string
   }
 }
@@ -49,7 +50,7 @@ export const PRODUCTS_BASE: ProductBase[] = [
       packSize: '1.00KG',
       specialtyDiet: 'No animal fat and no artificial colouring',
       storage: 'chilled',
-      shelfLife: '18 months (refer to bottle label)',
+      shelfLife: 'bottle-18m',
       origin: 'Made in Malaysia'
     }
   },
@@ -67,7 +68,7 @@ export const PRODUCTS_BASE: ProductBase[] = [
       packSize: '1.00KG',
       specialtyDiet: 'No animal fat and no artificial colouring',
       storage: 'chilled',
-      shelfLife: '18 months (refer to bottle label)',
+      shelfLife: 'bottle-18m',
       origin: 'Made in Malaysia'
     }
   },
@@ -85,7 +86,7 @@ export const PRODUCTS_BASE: ProductBase[] = [
       packSize: '1.00KG',
       specialtyDiet: 'No animal fat and no artificial colouring',
       storage: 'chilled',
-      shelfLife: '18 months (refer to bottle label)',
+      shelfLife: 'bottle-18m',
       origin: 'Made in Malaysia'
     }
   },
@@ -104,7 +105,7 @@ export const PRODUCTS_BASE: ProductBase[] = [
       packSize: '1.00KG',
       specialtyDiet: 'No animal fat and no artificial colouring',
       storage: 'chilled',
-      shelfLife: '18 months (refer to bottle label)',
+      shelfLife: 'bottle-18m',
       origin: 'Made in Malaysia'
     }
   },
@@ -122,7 +123,7 @@ export const PRODUCTS_BASE: ProductBase[] = [
       packSize: '1.00KG',
       specialtyDiet: 'No animal fat and no artificial colouring',
       storage: 'chilled',
-      shelfLife: '18 months (refer to bottle label)',
+      shelfLife: 'bottle-18m',
       origin: 'Made in Malaysia'
     }
   },
@@ -142,7 +143,7 @@ export const PRODUCTS_BASE: ProductBase[] = [
       packSize: '1.00KG',
       specialtyDiet: 'No animal fat and no artificial colouring',
       storage: 'chilled',
-      shelfLife: '18 months (refer to bottle label)',
+      shelfLife: 'bottle-18m',
       origin: 'Made in Malaysia'
     }
   },
@@ -161,7 +162,7 @@ export const PRODUCTS_BASE: ProductBase[] = [
       packSize: '0.900KG',
       specialtyDiet: 'No animal fat and no artificial colouring',
       storage: 'room-temperature',
-      shelfLife: '18 months (refer to package label)',
+      shelfLife: 'package-18m',
       origin: 'Made in Malaysia'
     }
   },
@@ -181,7 +182,7 @@ export const PRODUCTS_BASE: ProductBase[] = [
       packSize: '0.850KG',
       specialtyDiet: 'No animal fat and no artificial colouring',
       storage: 'chilled',
-      shelfLife: '18 months (refer to bottle label)',
+      shelfLife: 'bottle-18m',
       origin: 'Made in Malaysia'
     }
   },

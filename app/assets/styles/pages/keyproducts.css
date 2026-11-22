@@ -223,38 +223,52 @@
 }
 
 .pdetail-actions {
-  width: 100%;
-  display: flex;
-  gap: 10px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
   margin-top: 14px;
 }
 
-.product-modal .btn-primary,
-.product-modal .btn-primary-2 {
-  min-width: 0;
-  flex: 1 1 0;
-  border: 0;
+.pdetail-actions a {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding: 8px 6px;
+  border: 1px solid transparent;
   border-radius: var(--fdg-radius-pill);
-  padding: 12px 14px;
-  color: var(--fdg-color-white);
-  background: var(--fdg-color-olive);
-  font-size: 12px;
-  font-weight: 820;
-  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
   text-decoration: none;
-  transition: transform .18s ease, background-color .18s ease;
 }
 
-.product-modal .btn-primary-2 {
-  background: var(--fdg-color-ink);
+.pdetail-market {
+  background: var(--color-brand);
+  color: var(--fdg-color-white);
 }
 
-.product-modal .btn-primary:hover,
-.product-modal .btn-primary-2:hover {
-  transform: translateY(-2px);
+.pdetail-market:first-child:nth-last-child(2),
+.pdetail-actions .pdetail-wholesale {
+  grid-column: 1 / -1;
+}
+
+.pdetail-actions .pdetail-wholesale {
+  color: var(--fdg-color-maroon);
+  border-color: currentColor;
+}
+
+.pdetail-actions a:hover {
+  color: var(--fdg-color-white);
+  background: var(--fdg-color-maroon);
+}
+
+.pdetail-actions a:focus-visible {
+  outline: 2px solid var(--fdg-color-maroon);
+  outline-offset: 2px;
 }
 
 .pdetail-note {
+  text-align: center;
   margin: 8px 0 0;
   color: var(--fdg-color-muted);
   font-size: 11px;
@@ -409,11 +423,6 @@
 
   .pdetail-keyfacts {
     grid-template-columns: 1fr 1fr;
-  }
-
-  .pdetail-actions {
-    display: grid;
-    grid-template-columns: 1fr;
   }
 
   .pdetail-sections {
