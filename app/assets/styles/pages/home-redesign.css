@@ -552,7 +552,7 @@
   min-height: 58px;
   padding: 0 34px;
   border-radius: var(--fdg-radius-pill);
-  background: var(--color-brand);
+  background: var(--fdg-color-olive);
   color: var(--fdg-color-white);
   text-decoration: none;
   font-size: 12px;
@@ -560,9 +560,9 @@
 }
 
 .home-split--olive .home-pill-link {
-  border: 1px solid var(--fdg-color-maroon);
+  border: 1px solid var(--fdg-color-white);
   background: var(--fdg-color-white);
-  color: var(--fdg-color-maroon);
+  color: var(--fdg-color-ink);
 }
 
 .home-pill-link:hover {

@@ -37,7 +37,7 @@
   min-height: 58px;
   padding: 0 34px;
   border-radius: var(--fdg-radius-pill);
-  background: var(--color-brand);
+  background: var(--fdg-color-olive);
   color: var(--fdg-color-white);
   text-decoration: none;
   font-size: 12px;
@@ -45,7 +45,7 @@
 }
 
 .footer__cta-button:hover {
-  background: var(--fdg-color-maroon);
+  background: var(--fdg-color-olive-deep);
 }
 
 .footer__rule {

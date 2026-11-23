@@ -1,7 +1,6 @@
 .stockists-page {
   width: 100%;
   padding: clamp(42px, 7vw, 88px) 0 clamp(70px, 9vw, 118px);
-  padding-inline-end: max(64px, calc(env(safe-area-inset-right) + 52px));
   background: var(--fdg-color-white);
   color: var(--fdg-color-ink);
   font-family: var(--fdg-font-family);
@@ -121,7 +120,7 @@
 
 .stockists-search:focus,
 .stockists-select:focus {
-  border-color: var(--fdg-color-maroon);
+  border-color: var(--fdg-color-olive);
 }
 
 .stockists-filters {
@@ -133,10 +132,10 @@
 .stockists-nearby,
 .stockists-filter-toggle {
   min-height: 42px;
-  border: 1px solid var(--fdg-color-maroon);
+  border: 1px solid rgba(16, 21, 17, .16);
   border-radius: var(--fdg-radius-pill);
   padding: 0 16px;
-  color: var(--fdg-color-maroon);
+  color: var(--fdg-color-ink);
   background: var(--fdg-color-white);
   font: inherit;
   font-size: 12px;
@@ -145,9 +144,21 @@
 }
 
 .stockists-nearby {
-  border-color: var(--color-brand);
+  border-color: var(--fdg-color-olive);
   color: var(--fdg-color-white);
-  background: var(--color-brand);
+  background: var(--fdg-color-olive);
+}
+
+.stockists-nearby:hover,
+.stockists-page .stockist-card__maps:hover {
+  border-color: var(--fdg-color-olive-deep);
+  background: var(--fdg-color-olive-deep);
+}
+
+.stockists-clear:hover,
+.stockists-filter-toggle:hover,
+.stockists-page .stockist-card__detail:hover {
+  background: var(--fdg-color-olive-tint);
 }
 
 .stockists-nearby:disabled {
@@ -200,7 +211,7 @@
 
 .stockists-cityTitle {
   margin: 0;
-  color: var(--fdg-color-maroon);
+  color: var(--fdg-color-olive);
   font-size: 12px;
   font-weight: 820;
   letter-spacing: .08em;
@@ -312,19 +323,20 @@
 }
 
 .stockists-page .stockist-card__detail {
-  border-color: currentColor;
-  color: var(--fdg-color-maroon);
+  border-color: rgba(16, 21, 17, .16);
+  color: var(--fdg-color-ink);
+  background: var(--fdg-color-white);
 }
 
 .stockists-page .stockist-card__maps {
-  border-color: var(--color-brand);
+  border-color: var(--fdg-color-olive);
   color: var(--fdg-color-white);
-  background: var(--color-brand);
+  background: var(--fdg-color-olive);
 }
 
 .stockists-page .stockist-card__meta a {
   width: fit-content;
-  color: var(--fdg-color-maroon);
+  color: var(--fdg-color-ink);
   text-underline-offset: 3px;
 }
 
@@ -389,6 +401,7 @@
 
   .stockists-page {
     padding-top: 28px;
+    padding-bottom: 104px;
   }
 
   .stockists-head {
@@ -445,8 +458,4 @@
   .stockists-filters .stockists-clear {
     grid-column: 1 / -1;
   }
-}
-
-@media (min-width: 1320px) {
-  .stockists-page { padding-inline-end: 0; }
 }

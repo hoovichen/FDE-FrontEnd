@@ -58,18 +58,18 @@
   min-height: 50px;
   align-items: center;
   justify-content: center;
-  border: 1px solid var(--fdg-color-maroon);
+  border: 1px solid rgba(16, 21, 17, .16);
   border-radius: var(--fdg-radius-pill);
   padding: 0 24px;
-  color: var(--fdg-color-maroon);
+  color: var(--fdg-color-ink);
   font-size: 12px;
   font-weight: 760;
   text-decoration: none;
 }
 
 .about-pill--primary {
-  border-color: var(--color-brand);
-  background: var(--color-brand);
+  border-color: var(--fdg-color-olive);
+  background: var(--fdg-color-olive);
   color: var(--fdg-color-white);
 }
 

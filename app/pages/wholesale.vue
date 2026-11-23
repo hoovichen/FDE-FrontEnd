@@ -11,20 +11,23 @@ useHead(() => ({ htmlAttrs: { lang: lang.value === 'bm' ? 'ms' : lang.value }, l
 </script>
 
 <template>
-  <article class="wholesale-page">
-    <div class="wholesale-page__copy">
-      <h1>{{ t.title }}</h1>
-      <p>{{ t.intro }}</p>
-      <a data-portal-event="click_whatsapp_wholesale" :href="wholesaleWhatsAppUrl(lang)" target="_blank" rel="noopener">{{ t.contact }}</a>
-      <dl>
-        <div v-for="term in t.terms" :key="term.label"><dt>{{ term.label }}</dt><dd>{{ term.value }}</dd></div>
-      </dl>
-    </div>
-    <div class="wholesale-page__photo"><img src="/images/hero/hero-home-desktop.webp" width="2560" height="1200" alt="" /></div>
-  </article>
+  <div class="wholesale-shell">
+    <article class="wholesale-page">
+      <div class="wholesale-page__copy">
+        <h1>{{ t.title }}</h1>
+        <p>{{ t.intro }}</p>
+        <a data-portal-event="click_whatsapp_wholesale" :href="wholesaleWhatsAppUrl(lang)" target="_blank" rel="noopener">{{ t.contact }}</a>
+        <dl>
+          <div v-for="term in t.terms" :key="term.label"><dt>{{ term.label }}</dt><dd>{{ term.value }}</dd></div>
+        </dl>
+      </div>
+      <div class="wholesale-page__photo"><img src="/images/hero/hero-home-desktop.webp" width="2560" height="1200" alt="" /></div>
+    </article>
+  </div>
 </template>
 
 <style scoped>
+.wholesale-shell { width: 100%; background: var(--fdg-color-white); }
 .wholesale-page { max-width: 1480px; margin: auto; padding: clamp(32px,6vw,96px) clamp(20px,5vw,72px); display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.2fr); align-items: center; gap: clamp(24px,5vw,84px); color: var(--fdg-color-ink); }
 .wholesale-page h1 { margin: 0; font-size: clamp(36px,4.4vw,68px); line-height: 1.04; color: var(--fdg-color-maroon); }
 .wholesale-page p { color: var(--fdg-color-ink); margin: 18px 0 24px; font-size: clamp(16px,1.3vw,20px); line-height: 1.55; }

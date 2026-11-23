@@ -224,14 +224,14 @@
   gap: 9px;
   border-radius: var(--fdg-radius-pill);
   color: var(--fdg-color-white);
-  background: var(--color-brand);
+  background: var(--fdg-color-olive);
   font-size: 12px;
   font-weight: 820;
   text-decoration: none;
 }
 
 .fdg-chat__send:hover {
-  background: var(--fdg-color-maroon);
+  background: var(--fdg-color-olive-deep);
 }
 
 .fdg-chat__send img {
