@@ -137,7 +137,7 @@ export const PRODUCTS_BASE: ProductBase[] = [
     featuredOrder: 4,
     specs: {
       ingredients: 'Onion, garlic, lemongrass, chilli, dried shrimp, salt, sugar, preservatives',
-      weight: '300g',
+      weight: '190g',
       allergenInformation: 'Contains crustaceans and fish, and products derived from them.',
       packagingType: 'Glass Jar',
       packSize: '1.00KG',
@@ -176,7 +176,7 @@ export const PRODUCTS_BASE: ProductBase[] = [
     featuredOrder: 1,
     specs: {
       ingredients: 'Palm oil, chilli, shallot, garlic, dried shrimp, sugar, salt, monosodium glutamate, pepper',
-      weight: '150g approximately',
+      weight: '180g approximately',
       allergenInformation: 'Contains crustaceans and fish, and products derived from them.',
       packagingType: 'Glass Jar',
       packSize: '0.850KG',
